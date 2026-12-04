@@ -27,8 +27,8 @@ body {
 }
 
 /* BANDEAU FIXE
-   Telephone : logo a gauche, rubriques qui defilent sur le cote (fondu a droite
-   pour montrer qu'il y en a d'autres).
+   Telephone : logo a gauche, les 8 rubriques sur deux lignes alignees en
+   colonnes (tout est visible d'un coup d'oeil).
    PC : logo en medaillon au centre, qui deborde sous le bandeau, rubriques
    de part et d'autre et bouton « Répondre » a droite */
 .topbar {
@@ -37,9 +37,8 @@ body {
   z-index: 100;
   display: flex;
   align-items: center;
-  gap: 4px;
-  height: 58px;
-  padding: 0 0 0 12px;
+  gap: 10px;
+  padding: 7px 10px 7px 10px;
   background: rgba(245,240,232,0.94);
   -webkit-backdrop-filter: blur(12px);
           backdrop-filter: blur(12px);
@@ -56,8 +55,10 @@ body {
 }
 .topbar.is-scrolled { box-shadow: 0 6px 24px rgba(58,46,36,0.08); }
 .topbar-logo {
+  position: relative;
+  z-index: 1;                    /* au-dessus du liseré */
   flex: none;
-  width: 44px; height: 44px;
+  width: 50px; height: 50px;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -66,35 +67,28 @@ body {
   border: 1px solid rgba(122,140,110,0.3);
   transition: transform 0.35s;
 }
-.topbar-logo img { height: 32px; width: auto; display: block; }
+.topbar-logo img { height: 36px; width: auto; display: block; }
 .topbar-logo:hover { transform: scale(1.05); }
 .topbar-scroll {
   flex: 1;
   min-width: 0;
-  height: 100%;
   display: flex;
-  align-items: center;
-  overflow-x: auto;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 14px, #000 calc(100% - 36px), transparent);
-          mask-image: linear-gradient(to right, transparent, #000 14px, #000 calc(100% - 36px), transparent);
+  flex-direction: column;
+  gap: 2px;
 }
-.topbar-scroll::-webkit-scrollbar { display: none; }
 .topbar-links {
   list-style: none;
   display: flex;
   align-items: center;
-  flex: none;
+  justify-content: space-between;
 }
-.topbar-right { padding-right: 28px; }
 .topbar-links a {
   position: relative;
   display: block;
-  padding: 10px 11px;
-  font-size: 12px;
+  padding: 6px 4px;
+  font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   white-space: nowrap;
   color: var(--brown);
@@ -105,7 +99,7 @@ body {
 .topbar-links a:not(.topbar-rsvp)::after {
   content: '';
   position: absolute;
-  left: 11px; right: 11px; bottom: 4px;
+  left: 4px; right: 4px; bottom: 2px;
   height: 1px;
   background: var(--terracotta);
   transform: scaleX(0);
@@ -116,8 +110,7 @@ body {
 .topbar-links a.is-current::after { transform: scaleX(1); }
 .topbar-links a.is-current { color: var(--terracotta-text); }
 .topbar-links a.topbar-rsvp {
-  margin-left: 6px;
-  padding: 8px 16px;
+  padding: 6px 12px;
   border-radius: 100px;
   background: var(--brown);
   color: var(--cream);
@@ -126,6 +119,18 @@ body {
 .topbar-links a.topbar-rsvp:hover,
 .topbar-links a.topbar-rsvp.is-current { background: var(--terracotta-text); color: var(--cream); }
 .topbar a:focus-visible { outline: 2px solid var(--terracotta); outline-offset: 2px; }
+/* petits telephones (Android 360 px, iPhone SE...) : texte un peu plus serre */
+@media (max-width: 379px) {
+  .topbar { gap: 8px; padding: 7px 8px; }
+  .topbar-logo { width: 44px; height: 44px; }
+  .topbar-logo img { height: 32px; }
+  .topbar-links a { font-size: 10.5px; letter-spacing: 0.06em; padding: 6px 3px; }
+  .topbar-links a:not(.topbar-rsvp)::after { left: 3px; right: 3px; }
+  .topbar-links a.topbar-rsvp { padding: 6px 9px; }
+}
+@media (max-width: 339px) {
+  .topbar-links a { font-size: 10px; letter-spacing: 0.03em; padding: 6px 2px; }
+}
 
 /* HERO */
 /* Telephone : photo pleine page, texte blanc en bas sur un degrade sombre */
@@ -1498,6 +1503,14 @@ footer p { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.1em; }
   .heb-arrow.is-hidden { opacity: 0; pointer-events: none; }
 }
 
+/* ===== BANDEAU SUR TABLETTE : les 8 rubriques sur une seule ligne ===== */
+@media (min-width: 700px) and (max-width: 1099px) {
+  .topbar { padding: 8px 20px; gap: 20px; }
+  .topbar-scroll { flex-direction: row; justify-content: center; }
+  .topbar-scroll, .topbar-links { gap: clamp(0.6rem, 2.2vw, 1.8rem); }
+  .topbar-links a { font-size: 12px; letter-spacing: 0.12em; }
+}
+
 /* ===== BANDEAU SUR GRAND ECRAN (assez large pour tout afficher sur une ligne) ===== */
 @media (min-width: 1100px) {
   /* Bandeau : logo en medaillon au centre, rubriques de part et d'autre */
@@ -1509,9 +1522,10 @@ footer p { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.1em; }
     padding: 0 2rem;
   }
   .topbar-scroll { display: contents; }
+  .topbar-links { display: flex; align-items: center; }
   .topbar-left, .topbar-right, .topbar-logo { grid-row: 1; }
   .topbar-left { grid-column: 1; justify-content: flex-end; }
-  .topbar-right { grid-column: 3; justify-content: flex-start; padding-right: 0; }
+  .topbar-right { grid-column: 3; justify-content: flex-start; }
   .topbar-logo {
     grid-column: 2;
     width: 84px; height: 84px;
@@ -1525,6 +1539,6 @@ footer p { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.1em; }
   .topbar.is-scrolled .topbar-logo { width: 54px; height: 54px; margin-top: 0; }
   .topbar.is-scrolled .topbar-logo img { height: 38px; }
   .topbar-links a { font-size: 12.5px; letter-spacing: 0.18em; padding: 10px 14px; }
-  .topbar-links a:not(.topbar-rsvp)::after { left: 14px; right: 14px; }
-  .topbar-links a.topbar-rsvp { margin-left: 10px; padding: 9px 20px; }
+  .topbar-links a:not(.topbar-rsvp)::after { left: 14px; right: 14px; bottom: 4px; }
+  .topbar-links a.topbar-rsvp { margin: 0 0 0 10px; padding: 9px 20px; }
 }

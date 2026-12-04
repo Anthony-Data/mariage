@@ -499,7 +499,6 @@ envOverlay.addEventListener('click', openEnvelope);
 // ===== BANDEAU FIXE =====
 (function() {
   var bar = document.getElementById('topbar');
-  var strip = document.getElementById('topbarScroll');
   var links = bar.querySelectorAll('.topbar-links a');
 
   // Ombre sous le bandeau (et medaillon range sur PC) des qu'on a un peu defile
@@ -507,18 +506,13 @@ envOverlay.addEventListener('click', openEnvelope);
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  // Rubrique en cours soulignee ; sur telephone, la bande de rubriques
-  // defile pour la garder visible
+  // Rubrique en cours soulignee
   if (!('IntersectionObserver' in window)) return;
   var byId = {};
   links.forEach(function(a) { byId[a.getAttribute('href').slice(1)] = a; });
   function setCurrent(a) {
     links.forEach(function(l) { l.classList.toggle('is-current', l === a); });
     links.forEach(function(l) { if (l === a) l.setAttribute('aria-current', 'location'); else l.removeAttribute('aria-current'); });
-    if (a && strip.scrollWidth > strip.clientWidth) {
-      var left = a.offsetLeft - (strip.clientWidth - a.offsetWidth) / 2;
-      strip.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
-    }
   }
   var spy = new IntersectionObserver(function(entries) {
     entries.forEach(function(entry) {
@@ -535,14 +529,15 @@ envOverlay.addEventListener('click', openEnvelope);
 // ===== FORMULAIRE DE REPONSE (RSVP) =====
 // Les reponses sont envoyees au formulaire Google : elles arrivent donc dans la
 // feuille Google « (réponses) », comme si l'invite avait rempli le formulaire Google.
-// Chaque question du formulaire Google a un numero « entry.xxx ».
-// Une question dont le numero est vide ('') n'est pas envoyee.
+// Chaque question du formulaire Google a un numero « entry.xxx », et les valeurs
+// des choix (value="..." dans index.html) doivent etre EXACTEMENT celles des options
+// du formulaire Google : si une option y est renommee, la renommer aussi ici.
 (function() {
   var ENTRIES = {
     nom: 'entry.975958334',       // Votre nom et prénom
     presence: 'entry.852751028',  // Serez-vous présent(e) à notre mariage ?
-    brunch: '',                   // Brunch du 6 juillet (question a ajouter au formulaire Google)
-    regime: ''                    // Régime alimentaire (question a ajouter au formulaire Google)
+    brunch: 'entry.1909858477',   // Serez-vous présent(e) au brunch le 6 juillet ?
+    regime: 'entry.1547509801'    // Régime alimentaire / allergies
   };
   var form = document.getElementById('rsvpForm');
   var thanks = document.getElementById('rsvpThanks');
