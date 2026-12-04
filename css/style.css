@@ -1,0 +1,1292 @@
+/* Styles du site — Yona & Anthony, 5 juillet 2027 */
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --sage: #7a8c6e;
+  --sage-light: #b5c4a5;
+  --sage-pale: #e8ede3;
+  --terracotta: #b8785a;
+  --cream: #f5f0e8;
+  --brown: #5a4534;
+  --text: #3a2e24;
+  --muted: #6b5c4d;
+  /* Variantes plus foncees, reservees au texte : contraste >= 4.5:1 sur fond creme */
+  --sage-text: #5b6b50;
+  --terracotta-text: #8f563d;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Jost', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  align-content: center;
+  gap: 0.7rem 1rem;
+  /* place a gauche pour le logo, qui reste dans la barre */
+  padding: 0.75rem 1rem 0.75rem 64px;
+  min-height: 56px;
+  box-sizing: border-box;
+  background: rgba(245,240,232,0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(122,140,110,0.15);
+}
+nav a {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brown);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+nav a:hover { color: var(--terracotta); }
+
+/* LOGO in nav */
+nav { overflow: visible; }
+.nav-logo {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);   /* centre verticalement dans la barre */
+  height: 46px;
+  width: auto;
+  object-fit: contain;
+  opacity: 1;
+  filter: drop-shadow(0 1px 3px rgba(90,69,52,0.18));
+}
+
+/* HERO */
+/* Telephone : photo pleine page, texte blanc en bas sur un degrade sombre */
+.hero {
+  min-height: 100vh;
+  /* hauteur de l'ecran VISIBLE a l'arrivee (barres du navigateur comprises) :
+     sur iPhone, 100vh depasse sous la barre de Safari et cache le bas du texte */
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  position: relative;
+  padding: 6rem 1.5rem 11.5rem;
+  overflow: hidden;
+}
+/* Telephones moins hauts : texte un peu plus bas pour ne pas couvrir les visages */
+@media (max-height: 780px) and (max-width: 767px) {
+  .hero { padding-bottom: 8rem; }
+}
+@media (max-height: 700px) and (max-width: 767px) {
+  .hero { padding-bottom: 5rem; }
+  .hero .hero-inner { gap: 0.8rem; }
+  .hero .hero-names { font-size: 2.9rem; }
+  .hero .scroll-hint { display: none; }
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url('../images/photo_couverture.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 0;
+}
+/* Telephone en portrait : photo un peu agrandie et calee en bas, pour
+   rogner le haut du ciel et mieux remplir l'ecran avec les maries */
+@media (max-width: 767px) and (max-aspect-ratio: 2/3) {
+  .hero-bg { background-size: auto 112%; background-position: center bottom; }
+}
+.hero-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  /* Photo laissee dans ses vraies couleurs ; degrade sombre en bas
+     pour que le texte blanc soit bien lisible */
+  background: linear-gradient(to bottom,
+    rgba(40,28,20,0.25) 0%,
+    rgba(40,28,20,0) 28%,
+    rgba(40,28,20,0.30) 50%,
+    rgba(40,28,20,0.65) 100%);
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+
+.hero-names {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3.2rem, 14vw, 5.5rem);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.05;
+  color: #fff;
+  opacity: 0;
+  animation: fadeUp 1s ease 0.5s forwards;
+  text-shadow: 0 2px 18px rgba(0,0,0,0.35);
+}
+.hero-names span { color: #f3cfae; font-style: normal; }
+
+.divider-leaf {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.8s forwards;
+}
+.divider-leaf::before, .divider-leaf::after {
+  content: '';
+  display: block;
+  width: 50px;
+  height: 1px;
+  background: rgba(255,255,255,0.6);
+}
+.hero .divider-leaf svg { stroke: rgba(255,255,255,0.85); }
+
+.hero-date {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: #fff;
+  letter-spacing: 0.12em;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 1s forwards;
+  background: rgba(255,255,255,0.14);
+  border: 1px solid rgba(255,255,255,0.5);
+  padding: 4px 20px;
+  border-radius: 100px;
+  backdrop-filter: blur(4px);
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 2rem;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: rgba(255,255,255,0.8);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-align: center;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 1.4s forwards;
+  z-index: 2;
+}
+.scroll-hint::after {
+  content: '';
+  display: block;
+  width: 1px;
+  height: 28px;
+  background: rgba(255,255,255,0.6);
+  animation: scrollPulse 2s ease infinite;
+}
+
+/* SECTIONS */
+.section {
+  padding: 5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.5rem;
+}
+.section-alt { background: white; }
+
+.section-tag {
+  font-size: 11px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--sage-text);
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--brown);
+  text-align: center;
+  line-height: 1.2;
+  margin-top: -1.5rem;
+}
+
+/* COUNTDOWN — smaller */
+.countdown-wrap {
+  display: flex;
+  gap: 0;
+  justify-content: center;
+  align-items: baseline;
+  flex-wrap: nowrap;
+  width: 100%;
+  padding: 0 0.5rem;
+}
+
+.count-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+}
+
+.count-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.8rem, 13vw, 4.5rem);
+  font-weight: 300;
+  color: var(--brown);
+  line-height: 1;
+  /* chiffres alignes (sans jambage qui descend sur le libelle) */
+  font-variant-numeric: lining-nums;
+  font-feature-settings: "lnum" 1;
+}
+
+.count-label {
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--sage-text);
+}
+
+.count-sep {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  color: var(--sage-light);
+  line-height: 1;
+  margin-bottom: 0.7rem;
+  padding: 0 2px;
+}
+
+/* AGENDA BUTTON */
+.agenda-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 0.5rem;
+}
+.agenda-label { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+.agenda-btns { display: flex; gap: 0.8rem; }
+.agenda-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0.65rem 1.2rem;
+  border-radius: 100px;
+  font-size: 0.78rem;
+  font-family: 'Jost', sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1.5px solid;
+  transition: background 0.2s, color 0.2s;
+}
+.agenda-btn-ios {
+  border-color: rgba(122,140,110,0.5);
+  color: var(--sage-text);
+  background: var(--sage-pale);
+}
+.agenda-btn-ios:hover { background: var(--sage-light); color: white; }
+.agenda-btn-android {
+  border-color: rgba(184,120,90,0.4);
+  color: var(--terracotta-text);
+  background: rgba(184,120,90,0.07);
+}
+.agenda-btn-android:hover { background: var(--terracotta); color: white; }
+
+/* LIEU */
+.lieu-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  width: 100%;
+  max-width: 500px;
+}
+
+.lieu-card {
+  background: var(--cream);
+  border: 1px solid rgba(122,140,110,0.2);
+  border-radius: 20px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+/* Icone et titre de la carte sur une meme ligne */
+.lieu-head {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.lieu-icon {
+  flex: none;
+  width: 40px; height: 40px;
+  background: var(--sage-pale);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.lieu-icon svg { width: 22px; height: 22px; stroke: var(--sage); fill: none; stroke-width: 1.5; }
+
+.lieu-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: var(--brown);
+}
+
+.lieu-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.7; }
+
+.venue-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(184,120,90,0.5);
+  text-underline-offset: 3px;
+}
+.venue-link:hover { color: var(--terracotta); }
+
+.map-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  color: var(--terracotta-text);
+  text-decoration: none;
+  letter-spacing: 0.05em;
+  margin-top: 0.2rem;
+}
+.map-link svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+/* HEBERGEMENTS */
+.hotel-stars { display: flex; gap: 2px; }
+.hotel-stars span { font-size: 11px; color: var(--terracotta-text); }
+
+.hotel-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem;
+  font-weight: 400;
+  color: var(--brown);
+}
+
+.hotel-distance {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  color: var(--sage-text);
+  background: var(--sage-pale);
+  padding: 3px 10px;
+  border-radius: 100px;
+  width: fit-content;
+}
+
+.hotel-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.65; }
+
+.hotel-price { font-size: 0.82rem; color: var(--terracotta-text); font-weight: 400; }
+
+.hotel-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  color: var(--terracotta-text);
+  text-decoration: none;
+  border: 1px solid rgba(184,120,90,0.3);
+  padding: 6px 14px;
+  border-radius: 100px;
+  width: fit-content;
+  margin-top: 0.3rem;
+  transition: background 0.2s;
+}
+.hotel-link:hover { background: rgba(184,120,90,0.08); }
+
+/* Badges de distance (Quinta et Porto) cote a cote */
+.hotel-distances { display: flex; flex-wrap: wrap; gap: 6px; }
+.hotel-distance-porto { color: var(--brown); background: rgba(90,69,52,0.07); }
+
+/* Boutons « Reserver » et « Itineraire » sur une ligne, en bas de la carte */
+.hotel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 0.3rem;
+}
+.hotel-actions .hotel-link { margin-top: 0; }
+.hotel-route {
+  color: var(--sage-text);
+  border-color: rgba(122,140,110,0.4);
+}
+.hotel-route:hover { background: var(--sage-pale); }
+.hotel-route svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+
+.heb-note {
+  margin-top: -1.2rem;
+  max-width: 440px;
+  padding: 0 1rem;
+  text-align: center;
+  font-size: 0.78rem;
+  font-style: italic;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ===== HEBERGEMENTS — carrousel swipe ===== */
+.heb-viewport {
+  width: 100%;
+  overflow: hidden;
+  padding: 0 1.5rem;
+  box-sizing: border-box;
+}
+.heb-track {
+  display: flex;
+  gap: 14px;
+  transition: transform 0.8s cubic-bezier(0.4,0,0.2,1);
+  will-change: transform;
+}
+.hotel-slide {
+  /* largeur limitee pour laisser une marge a droite (bouton retour) sur tous les telephones */
+  width: min(320px, calc(100vw - 96px));
+  flex-shrink: 0;
+  background: var(--cream);
+  border: 1px solid rgba(122,140,110,0.2);
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 20px rgba(90,69,52,0.10);
+}
+.hotel-photo {
+  position: relative;
+  width: 100%;
+  height: 190px;
+  background: var(--sage-pale);
+  overflow: hidden;
+}
+a.hotel-photo { display: block; cursor: pointer; }
+.hotel-photo img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+/* leger zoom au survol pour montrer que la photo est cliquable (PC) */
+@media (hover: hover) {
+  a.hotel-photo:hover img { transform: scale(1.04); }
+}
+.hotel-body {
+  flex: 1;
+  padding: 1.3rem 1.4rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+/* PROGRAMME */
+.programme-days {
+  width: 100%;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.day-block { display: flex; flex-direction: column; gap: 1.2rem; }
+
+.day-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.day-header::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--sage-light);
+}
+
+.day-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--brown);
+  white-space: nowrap;
+}
+
+.timeline {
+  width: 100%;
+  position: relative;
+  padding-left: 1.5rem;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 5px; top: 8px; bottom: 8px;
+  width: 1px;
+  background: var(--sage-light);
+}
+
+.timeline-item {
+  position: relative;
+  padding: 0 0 1.8rem 1.8rem;
+}
+.timeline-item:last-child { padding-bottom: 0; }
+
+.timeline-dot {
+  position: absolute;
+  left: -1.5rem; top: 5px;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--cream);
+  border: 2px solid var(--sage);
+}
+
+.tl-time {
+  display: inline-block;
+  background: var(--sage-pale);
+  color: var(--sage-text);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  padding: 3px 10px;
+  border-radius: 100px;
+  margin-bottom: 0.4rem;
+}
+
+.tl-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: var(--brown);
+  margin-bottom: 0.2rem;
+}
+
+.tl-desc { font-size: 0.83rem; color: var(--muted); line-height: 1.6; }
+
+/* CODE VESTIMENTAIRE */
+.dress-code-card {
+  background: var(--cream);
+  border: 1px solid rgba(122,140,110,0.2);
+  border-radius: 24px;
+  padding: 2rem 1.5rem;
+  max-width: 400px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  text-align: center;
+}
+
+.dress-badge {
+  background: var(--brown);
+  color: var(--cream);
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  padding: 6px 18px;
+  border-radius: 100px;
+}
+
+.dress-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--brown);
+}
+
+.dress-info { font-size: 0.88rem; color: var(--muted); line-height: 1.75; }
+
+.dress-colors {
+  display: flex;
+  /* Taille adaptee a l'ecran pour garder les 7 couleurs sur une ligne */
+  gap: clamp(6px, 2.2vw, 12px);
+  justify-content: center;
+  margin-top: 0.5rem;
+}
+
+.dress-colors { flex-wrap: wrap; }
+
+.dress-swatch {
+  width: clamp(28px, 8vw, 34px); height: clamp(28px, 8vw, 34px);
+  flex: none;
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+
+/* Couleurs a eviter : pastilles barrees */
+/* 5 colonnes de meme largeur : espacement identique entre les pastilles */
+.dress-avoid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  max-width: 380px;
+  margin: 0 auto;
+  gap: 6px;
+}
+.dress-avoid-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  line-height: 1.3;
+  gap: 6px;
+  font-size: 0.74rem;
+  font-weight: 400;
+  color: var(--brown);
+}
+.dress-avoid-dot {
+  position: relative;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(90,69,52,0.3);
+}
+.dress-avoid-dot::after {
+  content: '';
+  position: absolute;
+  left: 50%; top: -5px; bottom: -5px;
+  width: 2.5px;
+  margin-left: -1px;
+  background: #b3261e;
+  border-radius: 2px;
+  transform: rotate(45deg);
+}
+
+/* Encadre des couleurs interdites, bien visible */
+.dress-forbidden {
+  width: 100%;
+  background: rgba(179,38,30,0.06);
+  border: 1px solid rgba(179,38,30,0.35);
+  border-radius: 16px;
+  padding: 1.1rem 0.8rem 1.2rem;
+}
+.dress-forbidden-title {
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #b3261e;
+  margin-bottom: 0.9rem;
+}
+
+/* Participation au voyage de noces (mention discrete) */
+/* Meme mise en page que les autres sections (.section), sur une photo de
+   Polynesie francaise avec un voile sombre pour la lisibilite du texte blanc.
+   Telephone : version 1200 px ; PC : version 2400 px (bloc ecrans larges).
+   Cadrage a 40 % de la hauteur : croisement des pontons au centre */
+.gift-note {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  background: #2f5a63 url('../images/polynesie-1200.jpg') center 40% / cover no-repeat;
+}
+.gift-note::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(20,40,48,0.45), rgba(20,40,48,0.62));
+}
+.gift-note > * { position: relative; z-index: 1; }
+.gift-note .section-tag { color: rgba(255,255,255,0.85); }
+.gift-note .section-title { color: #fff; text-shadow: 0 2px 14px rgba(0,0,0,0.3); }
+.gift-text {
+  max-width: 440px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-style: italic;
+  color: rgba(255,255,255,0.92);
+  text-shadow: 0 1px 8px rgba(0,0,0,0.3);
+  line-height: 1.7;
+}
+.gift-btn {
+  background: none;
+  border: 1px solid rgba(255,255,255,0.7);
+  border-radius: 100px;
+  padding: 0.6rem 1.5rem;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.gift-btn:hover { background: rgba(255,255,255,0.12); }
+
+/* Fenetre du RIB */
+#ribModal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: rgba(58,46,36,0.55);
+}
+#ribModal.open { display: flex; }
+.modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  background: var(--cream);
+  border-radius: 24px;
+  padding: 1.8rem 1rem 1.5rem;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(58,46,36,0.3);
+}
+.modal-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.7rem;
+  font-style: italic;
+  color: var(--brown);
+  margin-bottom: 1.2rem;
+}
+.modal-close {
+  position: absolute;
+  top: 10px; right: 14px;
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  line-height: 1;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+/* Encadre de l'IBAN avec bouton Copier */
+.pay-group {
+  width: 100%;
+  background: white;
+  border: 1px solid rgba(90,69,52,0.12);
+  border-radius: 18px;
+  box-shadow: 0 2px 14px rgba(90,69,52,0.06);
+  overflow: hidden;
+  text-align: left;
+}
+.pay-row {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.8rem 0.75rem;
+}
+.pay-avatar {
+  flex: none;
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--sage-pale);
+  color: var(--brown);
+}
+.pay-info { flex: 1; min-width: 0; }
+.pay-info small {
+  display: block;
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 1px;
+}
+/* IBAN sur deux lignes nettes */
+.pay-info span {
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+  line-height: 1.55;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.pay-info .nb { display: block; white-space: nowrap; }
+/* Securite : si un navigateur transforme quand meme le numero en lien */
+#ribModal .pay-info a { color: inherit; text-decoration: none; }
+.copy-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid rgba(90,69,52,0.25);
+  border-radius: 100px;
+  background: transparent;
+  color: var(--brown);
+  font-family: 'Jost', sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  padding: 0.42rem 0.7rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.25s, color 0.25s, border-color 0.25s;
+}
+.copy-btn svg { width: 13px; height: 13px; }
+.copy-btn.copied { background: var(--brown); border-color: var(--brown); color: var(--cream); }
+.copy-btn:disabled { opacity: 0.4; cursor: default; }
+
+/* FAQ : questions qui s'ouvrent au toucher */
+.faq-list {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+.faq-item {
+  background: var(--cream);
+  border: 1px solid rgba(122,140,110,0.2);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.faq-item summary {
+  list-style: none;
+  position: relative;
+  cursor: pointer;
+  padding: 1rem 3rem 1rem 1.2rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  color: var(--brown);
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after {
+  content: '+';
+  position: absolute;
+  right: 1.2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: 'Jost', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 300;
+  color: var(--terracotta);
+  transition: transform 0.3s ease;
+}
+.faq-item[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+.faq-answer {
+  padding: 0 1.2rem 1.1rem;
+  font-size: 0.88rem;
+  line-height: 1.75;
+  color: var(--muted);
+}
+.faq-answer p + p { margin-top: 0.6rem; }
+.faq-answer strong { color: var(--text); font-weight: 400; }
+.faq-answer a { color: var(--terracotta-text); }
+
+/* RSVP */
+.rsvp-section {
+  background: white;
+  padding: 5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.rsvp-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  text-align: center;
+  max-width: 400px;
+}
+
+.rsvp-eyebrow { font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--sage-text); }
+
+.rsvp-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem;
+  font-weight: 300;
+  color: var(--brown);
+  line-height: 1.2;
+}
+
+.rsvp-sub { font-size: 0.9rem; color: var(--muted); line-height: 1.7; }
+
+.rsvp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 1rem 2.2rem;
+  background: var(--brown);
+  color: var(--cream);
+  text-decoration: none;
+  border-radius: 100px;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+}
+
+/* GALLERY — compact cards with peek */
+.gallery-section {
+  padding: 5rem 0 4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  background: var(--cream);
+  overflow: hidden;
+}
+
+.gallery-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 1.5rem;
+}
+
+.gallery-viewport {
+  width: 100%;
+  overflow: hidden;
+  /* le navigateur garde le defilement vertical, le site gere le glissement horizontal */
+  touch-action: pan-y;
+  padding: 0 1.5rem;
+  box-sizing: border-box;
+}
+
+.gallery-track {
+  display: flex;
+  gap: 12px;
+  transition: transform 0.8s cubic-bezier(0.4,0,0.2,1);
+  will-change: transform;
+}
+
+.gallery-slide {
+  min-width: calc(75vw);
+  max-width: 280px;
+  height: calc(75vw * 1.1);
+  max-height: 320px;
+  border-radius: 16px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: var(--sage-pale);
+  box-shadow: 0 4px 20px rgba(90,69,52,0.12);
+  position: relative;
+}
+
+.gallery-slide img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+
+.gallery-dots {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.gallery-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--sage-light);
+  transition: background 0.3s, transform 0.3s;
+  cursor: pointer;
+}
+.gallery-dot.active { background: var(--brown); transform: scale(1.7); }
+
+/* FOOTER */
+footer {
+  padding: 3rem 1.5rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+  border-top: 1px solid rgba(122,140,110,0.2);
+  background: var(--cream);
+}
+footer .footer-names {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--brown);
+}
+/* Esperluette en typo standard (pas le & calligraphie de la police) */
+footer .footer-names .amp {
+  font-family: 'Jost', sans-serif;
+  font-style: italic;
+}
+footer p { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.1em; }
+
+/* Apparition en fondu des sections au fil du defilement */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.is-visible { opacity: 1; transform: none; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.4; }
+  50%       { opacity: 1; }
+}
+
+/* ===== ENVELOPPE INTRO ===== */
+#env-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  cursor: pointer;
+  background: #eeebe3;
+  overflow: hidden;
+  transition: opacity 0.5s ease;
+}
+#env-overlay.hide { opacity: 0; pointer-events: none; }
+
+#env-video {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: opacity 80ms ease-out;
+}
+#env-video { opacity: 1; }
+
+/* Image figee posee au-dessus de la video : sert au fondu enchaine */
+#env-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  z-index: 2;
+  opacity: 1;
+  transition: opacity 0.7s ease;
+}
+
+#env-hint {
+  position: absolute;
+  bottom: 25%;
+  left: 0; right: 0;
+  text-align: center;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 22px;
+  font-style: italic;
+  letter-spacing: 0.08em;
+  color: #8e564c;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 5;
+  transition: opacity 0.6s ease;
+}
+#env-hint.show { opacity: 1; }
+
+/* Bouton pour couper / remettre la musique (apparait quand elle joue) */
+.music-toggle {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 150;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(90,69,52,0.25);
+  background: rgba(245,240,232,0.95) center / 20px no-repeat;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235a4534' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 5L6 9H3v6h3l5 4z'/%3E%3Cpath d='M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13'/%3E%3C/svg%3E");
+  box-shadow: 0 2px 10px rgba(90,69,52,0.15);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+.music-toggle.show { opacity: 1; pointer-events: auto; }
+.music-toggle.off {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235a4534' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 5L6 9H3v6h3l5 4z'/%3E%3Cpath d='M16 9l5 6M21 9l-5 6'/%3E%3C/svg%3E");
+}
+
+.gallery-arrow { display: none; }
+
+/* Bouton « revenir au debut » : apparait a droite sur le dernier element */
+.gallery-viewport, .heb-viewport { position: relative; }
+.carousel-restart {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  z-index: 3;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(90,69,52,0.25);
+  background: rgba(245,240,232,0.95) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235a4534' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 1 0 3-6.7'/%3E%3Cpath d='M3 4v5h5'/%3E%3C/svg%3E") center / 20px no-repeat;
+  box-shadow: 0 2px 10px rgba(90,69,52,0.15);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(10px, -50%);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.carousel-restart.show { opacity: 1; pointer-events: auto; transform: translate(0, -50%); }
+/* Hotels : bouton au niveau de la photo, pour ne pas couvrir le texte de la carte */
+/* Hotels : bouton dans l'espace libre a droite de la carte,
+   a la hauteur de la jonction photo / texte (photo de 190px) */
+.heb-wrap {
+  position: relative;
+  width: 100%;
+  /* le bouton « revenir au debut », decale quand il est cache, ne doit pas
+     elargir la page (sinon elle bouge de gauche a droite sur telephone) */
+  overflow-x: clip;
+}
+.heb-wrap .carousel-restart {
+  top: 190px;
+  right: auto;
+  /* centre de la marge entre le bord droit de la carte et le bord de l'ecran */
+  left: calc((min(320px, calc(100vw - 96px)) + 100vw) / 2 - 17px);
+  width: 34px; height: 34px;
+  background-size: 17px;
+}
+
+/* ===== ADAPTATION PC / TABLETTE (ecrans larges) ===== */
+@media (min-width: 768px) {
+  /* Intro : la video verticale est affichee en entier, sans etirement.
+     Les cotes reprennent les couleurs releveees sur les bords gauche et
+     droit de l'enveloppe, et les bords de la video y sont fondus */
+  #env-overlay::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to bottom, #f4f0e6, #ede7dc 50%, #ebe3d8) left / 50% 100% no-repeat,
+      linear-gradient(to bottom, #ece8dd, #e6ded3 50%, #e2d9cb) right / 50% 100% no-repeat;
+  }
+  #env-video, #env-poster {
+    left: 50%;
+    right: auto;
+    width: calc(100vh * 9 / 16);
+    transform: translateX(-50%);
+    object-fit: cover;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+            mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+  }
+
+  /* En-tete : une seule ligne de liens, logo a gauche dans la barre */
+  nav { padding: 0.9rem 2rem 0.9rem 80px; min-height: 64px; gap: 1rem 1.6rem; }
+  nav a { font-size: 13px; letter-spacing: 0.16em; }
+  .nav-logo { left: 24px; height: 50px; }
+
+  /* Accueil plein ecran : meme style que sur telephone (photo en vraies
+     couleurs, degrade sombre en bas, texte blanc), prenoms sur une ligne */
+  /* Section plus haute que l'ecran (115vh) pour devoir un peu plus de photo
+     en bas en defilant. Le texte reste au meme endroit a l'ecran et le haut
+     de la photo garde exactement le meme cadrage qu'avec 100vh (26 %). */
+  .hero { min-height: 115vh; padding: 6rem 2rem calc(7rem + 15vh); }
+  .hero-bg {
+    background-position: center calc(-1 * max(0px, min(0.26 * (150vw - 100vh), 150vw - 115vh)));
+  }
+  .scroll-hint { bottom: calc(2rem + 15vh); }
+  .hero-bg::after {
+    background: linear-gradient(to bottom,
+      rgba(40,28,20,0.25) 0%,
+      rgba(40,28,20,0) 30%,
+      rgba(40,28,20,0.32) 48%,
+      rgba(40,28,20,0.72) 78%,
+      rgba(40,28,20,0.6) 100%);
+  }
+  .hero-names br { display: none; }
+  .hero-names span { margin: 0 0.25em; }
+
+  /* Participation au voyage : photo haute definition pour les grands ecrans */
+  .gift-note {
+    background-image: url('../images/polynesie-2400.jpg');
+    /* section plus haute sur PC pour profiter de la photo */
+    min-height: clamp(520px, 62vh, 680px);
+    justify-content: center;
+  }
+
+  /* Decompte : plus resserre au centre */
+  .countdown-wrap { max-width: 640px; margin: 0 auto; }
+
+  /* Galerie : photos entieres (format portrait), la photo active au centre */
+  .gallery-viewport { position: relative; padding: 0; }
+  .gallery-slide {
+    min-width: 0;
+    max-width: none;
+    height: min(62vh, 540px);
+    max-height: none;
+    width: calc(min(62vh, 540px) * 2 / 3);
+    opacity: 0.45;
+    transition: opacity 0.6s ease;
+  }
+  .gallery-slide.active { opacity: 1; }
+  .gallery-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(122,140,110,0.3);
+    background: rgba(245,240,232,0.9);
+    color: var(--brown);
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 2px 10px rgba(90,69,52,0.12);
+    transition: background 0.3s;
+  }
+  .gallery-arrow:hover { background: var(--cream); }
+  /* Sur PC : fleches pour la galerie, hotels cote a cote -> pas de bouton retour */
+  .carousel-restart { display: none; }
+  .gallery-arrow.prev { left: 24px; }
+  .gallery-arrow.next { right: 24px; }
+
+  /* Hebergements : toutes les cartes sur une seule ligne. Si elles ne
+     tiennent pas toutes a l'ecran, la ligne defile avec les fleches
+     (ou au pave tactile) ; sinon elle est simplement centree */
+  .heb-wrap { max-width: 1680px; margin: 0 auto; padding: 0 64px; }
+  .heb-viewport {
+    padding: 6px 0 26px;            /* place pour l'ombre des cartes */
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+  .heb-viewport::-webkit-scrollbar { display: none; }
+  .heb-track {
+    transform: none !important;
+    width: max-content;
+    margin: 0 auto;                 /* centre si tout tient, sinon part du bord gauche */
+    gap: 20px;
+  }
+  .hotel-slide { min-width: 0; width: 290px; max-width: none; scroll-snap-align: start; }
+  #hebDots { display: none; }
+  .heb-arrow { top: calc(6px + 190px); transition: background 0.3s, opacity 0.3s; }
+  .heb-arrow.prev { left: 6px; }
+  .heb-arrow.next { right: 6px; }
+  .heb-arrow.is-hidden { opacity: 0; pointer-events: none; }
+}
