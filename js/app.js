@@ -639,6 +639,16 @@ envOverlay.addEventListener('click', openEnvelope);
   });
 })();
 
+// ===== CONTACT WHATSAPP =====
+// Les numeros ne sont pas ecrits en clair dans la page (robots qui collectent
+// les numeros) : data-wa contient le numero international a l'envers, encode
+// en base64. Le lien WhatsApp est reconstitue ici, avec un message pre-rempli.
+document.querySelectorAll('.contact-card[data-wa]').forEach(function(card) {
+  var number = atob(card.getAttribute('data-wa')).split('').reverse().join('');
+  var text = 'Bonjour ' + card.getAttribute('data-name') + ' ! J’ai une question au sujet du mariage : ';
+  card.href = 'https://wa.me/' + number + '?text=' + encodeURIComponent(text);
+});
+
 // ===== APPARITION DES SECTIONS AU DEFILEMENT =====
 // Le contenu de chaque section (hors accueil) apparait en fondu en entrant a l'ecran.
 (function() {

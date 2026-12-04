@@ -1,7 +1,7 @@
 # mariage
 Site internet du mariage de Yona & Anthony (5 juillet 2027, Quinta dos Amores).
 
-Site en ligne : https://mariage-yona-anthony.vercel.app
+Site en ligne : https://yona-et-anthony.vercel.app
 
 ## Organisation des fichiers
 

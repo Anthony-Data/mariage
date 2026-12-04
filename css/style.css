@@ -1267,19 +1267,14 @@ a.hotel-photo { display: block; cursor: pointer; }
 }
 .contact-text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
 .contact-name { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--brown); line-height: 1.2; }
-.contact-num { font-size: 0.85rem; color: var(--muted); letter-spacing: 0.04em; white-space: nowrap; }
+.contact-num { font-size: 0.82rem; color: var(--muted); }
 .contact-go {
   flex: none;
-  font-size: 0.68rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 1.1rem;
   color: var(--terracotta-text);
+  transition: transform 0.25s;
 }
-/* tres petits ecrans : la mention « WhatsApp » cede la place au numero */
-@media (max-width: 359px) {
-  .contact-go { display: none; }
-}
+.contact-card:hover .contact-go { transform: translate(2px, -2px); }
 @media (min-width: 560px) {
   .contact-cards { grid-template-columns: 1fr 1fr; }
 }
@@ -1576,6 +1571,7 @@ footer p { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.1em; }
   .topbar {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
+    grid-template-rows: 68px;    /* rubriques centrees dans le bandeau, meme quand le medaillon deborde */
     gap: 0 2.2rem;
     height: 68px;
     padding: 0 2rem;
@@ -1588,6 +1584,7 @@ footer p { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.1em; }
   .topbar-logo {
     grid-column: 2;
     width: 84px; height: 84px;
+    align-self: start;
     margin-top: 22px;          /* le medaillon deborde sous le bandeau */
     border-width: 1px;
     box-shadow: 0 6px 20px rgba(58,46,36,0.1), 0 0 0 5px rgba(245,240,232,0.94);
@@ -1595,7 +1592,7 @@ footer p { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.1em; }
   }
   .topbar-logo img { height: 56px; transition: height 0.35s; }
   /* en descendant, le medaillon se range dans le bandeau */
-  .topbar.is-scrolled .topbar-logo { width: 54px; height: 54px; margin-top: 0; }
+  .topbar.is-scrolled .topbar-logo { width: 54px; height: 54px; margin-top: 7px; }
   .topbar.is-scrolled .topbar-logo img { height: 38px; }
   .topbar-links a { font-size: 12.5px; letter-spacing: 0.18em; padding: 10px 14px; }
   .topbar-links a:not(.topbar-rsvp)::after { left: 14px; right: 14px; bottom: 4px; }
