@@ -731,12 +731,14 @@
 
   /* Participation au voyage de noces (mention discrete) */
   /* Meme mise en page que les autres sections (.section), sur une photo de
-     Polynesie francaise avec un voile sombre pour la lisibilite du texte blanc */
+     Polynesie francaise avec un voile sombre pour la lisibilite du texte blanc.
+     Telephone : version 1200 px ; PC : version 2400 px (bloc ecrans larges).
+     Cadrage a 40 % de la hauteur : croisement des pontons au centre */
   .gift-note {
     position: relative;
     overflow: hidden;
     text-align: center;
-    background: #2f5a63 url('images/polynesie.jpg') center / cover no-repeat;
+    background: #2f5a63 url('images/polynesie-1200.jpg') center 40% / cover no-repeat;
   }
   .gift-note::before {
     content: '';
@@ -1252,6 +1254,9 @@
     }
     .hero-names br { display: none; }
     .hero-names span { margin: 0 0.25em; }
+
+    /* Participation au voyage : photo haute definition pour les grands ecrans */
+    .gift-note { background-image: url('images/polynesie-2400.jpg'); }
 
     /* Decompte : plus resserre au centre */
     .countdown-wrap { max-width: 640px; margin: 0 auto; }
