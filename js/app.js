@@ -26,16 +26,24 @@ document.getElementById('btnApple').addEventListener('click', function(e) {
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
     'CALSCALE:GREGORIAN',
+    'PRODID:-//Yona et Anthony//Mariage//FR',
     'BEGIN:VEVENT',
+    'UID:mariage-yona-anthony-20270705@mariage-yona-anthony.vercel.app',
+    'DTSTAMP:20261205T000000Z',
     'SUMMARY:Mariage Yona & Anthony 🌿',
     // Evenement sur la journee entiere du 5 juillet, sans horaire de fin
     'DTSTART;VALUE=DATE:20270705',
     'DTEND;VALUE=DATE:20270706',
-    'LOCATION:Quinta dos Amores, Portugal',
-    'DESCRIPTION:Mariage de Yona et Anthony — Quinta dos Amores, Portugal',
+    // Dans un fichier agenda, les virgules du texte s'ecrivent « \, »
+    'LOCATION:Quinta dos Amores\\, Rua do Terreiro 22\\, 4580 Mouriz\\, Paredes\\, Portugal',
+    'DESCRIPTION:Mariage de Yona et Anthony à la Quinta dos Amores (Mouriz\\, Paredes\\, près de Porto).\\n'
+      + 'Itinéraire : https://www.google.com/maps/search/?api=1&query=Quinta+dos+Amores%2C+Mouriz%2C+Paredes',
     'END:VEVENT',
     'END:VCALENDAR'
-  ].join('\r\n');
+  ].map(function(line) {
+    // lignes longues coupees en morceaux, comme le veut le format agenda
+    return line.match(/.{1,60}/gu).join('\r\n ');
+  }).join('\r\n');
   var blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
   var url = URL.createObjectURL(blob);
   var a = document.createElement('a');
