@@ -47,53 +47,27 @@
 <!-- MAIN (mobile) -->
 <div id="main-content">
 
-<!-- EN-TETE : logo et bouton « Menu » flottants (plus de bandeau) -->
-<header class="site-header" id="siteHeader">
-  <a href="#accueil" class="header-logo" aria-label="Revenir en haut de la page">
-    <img src="images/logo_nav.png" alt="">
+<!-- BANDEAU FIXE : logo au centre sur PC (rubriques de part et d'autre),
+     a gauche sur telephone (rubriques defilant sur le cote) -->
+<header class="topbar" id="topbar">
+  <a href="#accueil" class="topbar-logo" aria-label="Revenir en haut de la page">
+    <img src="images/logo_nav.png" alt="Logo Y&amp;A">
   </a>
-  <button class="menu-btn" id="menuOpen" aria-expanded="false" aria-controls="siteMenu">
-    <span class="menu-btn-label">Menu</span>
-    <span class="menu-btn-icon" aria-hidden="true"><i></i><i></i></span>
-  </button>
+  <nav class="topbar-scroll" id="topbarScroll" aria-label="Rubriques du site">
+    <ul class="topbar-links topbar-left">
+      <li><a href="#decompte">Décompte</a></li>
+      <li><a href="#lieu">Lieu</a></li>
+      <li><a href="#programme">Programme</a></li>
+      <li><a href="#tenue">Tenue</a></li>
+    </ul>
+    <ul class="topbar-links topbar-right">
+      <li><a href="#hebergement">Hôtels</a></li>
+      <li><a href="#cadeau">Voyage</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#rsvp" class="topbar-rsvp">Répondre</a></li>
+    </ul>
+  </nav>
 </header>
-
-<!-- MENU plein ecran (photo du couple a gauche sur PC) -->
-<div class="site-menu" id="siteMenu" role="dialog" aria-modal="true" aria-label="Menu du site" aria-hidden="true">
-  <div class="menu-photo" aria-hidden="true">
-    <p class="menu-photo-names">Yona <span>&amp;</span> Anthony</p>
-  </div>
-  <div class="menu-panel">
-    <svg class="menu-branch" viewBox="0 0 300 300" aria-hidden="true">
-      <g fill="none" stroke="#7a8c6e" stroke-width="1.2">
-        <path d="M60,280 Q80,200 120,150 Q150,110 200,80"/>
-        <path d="M120,150 Q90,120 60,130"/><path d="M120,150 Q130,110 160,100"/>
-        <path d="M150,200 Q120,180 100,190"/><path d="M150,200 Q155,165 180,155"/>
-        <path d="M180,250 Q160,230 140,240"/><path d="M180,250 Q185,215 210,205"/>
-        <ellipse cx="55" cy="128" rx="18" ry="10" transform="rotate(-30 55 128)" fill="#b5c4a5" stroke="none" opacity="0.6"/>
-        <ellipse cx="162" cy="98" rx="16" ry="9" transform="rotate(10 162 98)" fill="#b5c4a5" stroke="none" opacity="0.5"/>
-        <ellipse cx="96" cy="188" rx="15" ry="8" transform="rotate(-20 96 188)" fill="#b5c4a5" stroke="none" opacity="0.5"/>
-        <circle cx="200" cy="78" r="4" fill="#b8785a" opacity="0.7" stroke="none"/>
-      </g>
-    </svg>
-    <button class="menu-close" id="menuClose" aria-label="Fermer le menu"></button>
-    <p class="menu-eyebrow">Yona &amp; Anthony · 5 juillet 2027</p>
-    <ol class="menu-list">
-      <li><a href="#accueil"><span class="menu-num">01</span><span class="menu-label">Accueil</span></a></li>
-      <li><a href="#decompte"><span class="menu-num">02</span><span class="menu-label">Le décompte</span></a></li>
-      <li><a href="#lieu"><span class="menu-num">03</span><span class="menu-label">Le lieu</span></a></li>
-      <li><a href="#programme"><span class="menu-num">04</span><span class="menu-label">Le programme</span></a></li>
-      <li><a href="#tenue"><span class="menu-num">05</span><span class="menu-label">Code vestimentaire</span></a></li>
-      <li><a href="#hebergement"><span class="menu-num">06</span><span class="menu-label">Hébergements</span></a></li>
-      <li><a href="#rsvp"><span class="menu-num">07</span><span class="menu-label">Votre réponse</span></a></li>
-      <li><a href="#cadeau"><span class="menu-num">08</span><span class="menu-label">Notre voyage</span></a></li>
-      <li><a href="#faq"><span class="menu-num">09</span><span class="menu-label">Accès &amp; transports</span></a></li>
-      <li><a href="#galerie"><span class="menu-num">10</span><span class="menu-label">Nous deux</span></a></li>
-    </ol>
-    <a href="#rsvp" class="menu-cta">Confirmer ma présence</a>
-    <p class="menu-foot">Quinta dos Amores · Portugal</p>
-  </div>
-</div>
 
 <!-- HERO -->
 <section class="hero" id="accueil">
@@ -411,11 +385,70 @@
     <h2 class="rsvp-title">Serez-vous des nôtres ?</h2>
     <p class="rsvp-sub">Merci de confirmer votre présence avant le <strong>1er mai 2027</strong> en remplissant le formulaire ci-dessous.</p>
   </div>
-  <!-- Formulaire Google integre directement dans la page -->
-  <div class="rsvp-form">
-    <iframe src="https://docs.google.com/forms/d/e/1FAIpQLScy4kZiEVwSzxWcwiVhOwIv8KgcDMKoxDZKW4Gft0O1YKWInw/viewform?embedded=true&amp;hl=fr" title="Formulaire de confirmation de présence" loading="lazy">Chargement du formulaire…</iframe>
+  <!-- Formulaire aux couleurs du site : les reponses sont envoyees au
+       formulaire Google, donc arrivent dans la feuille Google des reponses -->
+  <form class="rsvp-form" id="rsvpForm" action="https://docs.google.com/forms/d/e/1FAIpQLScy4kZiEVwSzxWcwiVhOwIv8KgcDMKoxDZKW4Gft0O1YKWInw/formResponse" method="post" novalidate>
+    <div class="rsvp-field">
+      <label class="rsvp-label" for="rsvpName">Votre nom et prénom</label>
+      <input class="rsvp-input" id="rsvpName" type="text" autocomplete="name" placeholder="ex. Marie et Paul Dupont" aria-describedby="rsvpNameHint">
+      <p class="rsvp-hint" id="rsvpNameHint">Vous venez à plusieurs&nbsp;? Indiquez tous les prénoms.</p>
+    </div>
+
+    <fieldset class="rsvp-field" id="rsvpPresence">
+      <legend class="rsvp-label">Serez-vous présent(e) à notre mariage, le 5 juillet&nbsp;?</legend>
+      <div class="rsvp-choices">
+        <label class="rsvp-choice">
+          <input type="radio" name="presence" value="Oui, avec joie ! 🥂">
+          <span><b>Oui, avec joie&nbsp;!</b> 🥂</span>
+        </label>
+        <label class="rsvp-choice">
+          <input type="radio" name="presence" value="Non, malheureusement je ne pourrai pas venir">
+          <span><b>Non</b>, malheureusement je ne pourrai pas venir</span>
+        </label>
+      </div>
+    </fieldset>
+
+    <!-- Questions affichees seulement si l'invite vient au mariage -->
+    <div class="rsvp-more" id="rsvpMore" hidden>
+      <fieldset class="rsvp-field" id="rsvpBrunch">
+        <legend class="rsvp-label">Serez-vous des nôtres au brunch du lendemain, le 6 juillet&nbsp;?</legend>
+        <div class="rsvp-choices">
+          <label class="rsvp-choice">
+            <input type="radio" name="brunch" value="Oui, avec plaisir">
+            <span><b>Oui</b>, avec plaisir ☕</span>
+          </label>
+          <label class="rsvp-choice">
+            <input type="radio" name="brunch" value="Non, je ne pourrai pas">
+            <span><b>Non</b>, je ne pourrai pas</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="rsvp-field">
+        <legend class="rsvp-label">Régime alimentaire, allergies ou restrictions <span class="rsvp-optional">(facultatif)</span></legend>
+        <div class="rsvp-chips" id="rsvpDiet">
+          <label class="rsvp-chip"><input type="checkbox" value="Végétarien"><span>Végétarien</span></label>
+          <label class="rsvp-chip"><input type="checkbox" value="Végan"><span>Végan</span></label>
+          <label class="rsvp-chip"><input type="checkbox" value="Sans gluten"><span>Sans gluten</span></label>
+          <label class="rsvp-chip"><input type="checkbox" value="Sans lactose"><span>Sans lactose</span></label>
+          <label class="rsvp-chip"><input type="checkbox" value="Sans porc"><span>Sans porc</span></label>
+          <label class="rsvp-chip"><input type="checkbox" value="Sans alcool"><span>Sans alcool</span></label>
+        </div>
+        <textarea class="rsvp-input rsvp-textarea" id="rsvpDietText" rows="3" aria-label="Précisions sur le régime alimentaire ou les allergies" placeholder="Allergies, intolérances, autres précisions… (ex. allergie aux fruits à coque pour Paul)"></textarea>
+      </fieldset>
+    </div>
+
+    <p class="rsvp-error" id="rsvpError" role="alert"></p>
+    <button type="submit" class="rsvp-submit" id="rsvpSubmit">Envoyer ma réponse</button>
+  </form>
+
+  <div class="rsvp-thanks" id="rsvpThanks" hidden tabindex="-1">
+    <p class="rsvp-thanks-title">Merci&nbsp;!</p>
+    <p class="rsvp-thanks-text" id="rsvpThanksText"></p>
+    <button type="button" class="rsvp-again" id="rsvpAgain">Envoyer une autre réponse</button>
   </div>
-  <a href="https://docs.google.com/forms/d/e/1FAIpQLScy4kZiEVwSzxWcwiVhOwIv8KgcDMKoxDZKW4Gft0O1YKWInw/viewform" target="_blank" rel="noopener" class="rsvp-alt">Le formulaire ne s'affiche pas ? Ouvrez-le dans une nouvelle page ↗</a>
+
+  <a href="https://docs.google.com/forms/d/e/1FAIpQLScy4kZiEVwSzxWcwiVhOwIv8KgcDMKoxDZKW4Gft0O1YKWInw/viewform" target="_blank" rel="noopener" class="rsvp-alt">Un souci avec le formulaire&nbsp;? Répondez ici ↗</a>
 </section>
 
 <!-- PARTICIPATION AU VOYAGE DE NOCES (mention discrete, a titre informatif) -->

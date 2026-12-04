@@ -496,80 +496,143 @@ envOverlay.addEventListener('click', openEnvelope);
   restart.addEventListener('click', function(){ goTo(0); });
 })();
 
-// ===== EN-TETE FLOTTANT ET MENU PLEIN ECRAN =====
+// ===== BANDEAU FIXE =====
 (function() {
-  var header = document.getElementById('siteHeader');
-  var menu = document.getElementById('siteMenu');
-  var openBtn = document.getElementById('menuOpen');
-  var closeBtn = document.getElementById('menuClose');
-  var links = menu.querySelectorAll('.menu-list a');
-  var root = document.documentElement;
+  var bar = document.getElementById('topbar');
+  var strip = document.getElementById('topbarScroll');
+  var links = bar.querySelectorAll('.topbar-links a');
 
-  function isOpen() { return menu.classList.contains('is-open'); }
+  // Ombre sous le bandeau (et medaillon range sur PC) des qu'on a un peu defile
+  function onScroll() { bar.classList.toggle('is-scrolled', window.scrollY > 40); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
-  function openMenu() {
-    menu.classList.add('is-open');
-    menu.setAttribute('aria-hidden', 'false');
-    openBtn.setAttribute('aria-expanded', 'true');
-    root.classList.add('menu-open');
-    closeBtn.focus({ preventScroll: true });
-  }
-  function closeMenu(restoreFocus) {
-    menu.classList.remove('is-open');
-    menu.setAttribute('aria-hidden', 'true');
-    openBtn.setAttribute('aria-expanded', 'false');
-    root.classList.remove('menu-open');
-    if (restoreFocus) openBtn.focus({ preventScroll: true });
-  }
-
-  openBtn.addEventListener('click', openMenu);
-  closeBtn.addEventListener('click', function() { closeMenu(true); });
-  // Un lien du menu ferme le menu ; le navigateur defile ensuite jusqu'a la
-  // rubrique (la page est deja debloquee a ce moment-la)
-  menu.querySelectorAll('a[href^="#"]').forEach(function(a) {
-    a.addEventListener('click', function() { closeMenu(false); });
-  });
-
-  document.addEventListener('keydown', function(e) {
-    if (!isOpen()) return;
-    if (e.key === 'Escape') { closeMenu(true); return; }
-    // le clavier reste dans le menu tant qu'il est ouvert
-    if (e.key === 'Tab') {
-      var f = menu.querySelectorAll('button, a[href]');
-      var first = f[0], last = f[f.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-    }
-  });
-
-  // Le logo et le bouton s'effacent quand on descend, reviennent quand on remonte
-  var lastY = window.scrollY;
-  window.addEventListener('scroll', function() {
-    var y = window.scrollY;
-    if (isOpen()) { lastY = y; return; }
-    if (y < 120 || y < lastY - 6) header.classList.remove('is-hidden');
-    else if (y > lastY + 6) header.classList.add('is-hidden');
-    if (Math.abs(y - lastY) > 6) lastY = y;
-  }, { passive: true });
-  // au clavier, l'en-tete reapparait quand le bouton recoit le focus
-  openBtn.addEventListener('focus', function() { header.classList.remove('is-hidden'); });
-
-  // Rubrique en cours, mise en valeur dans le menu
+  // Rubrique en cours soulignee ; sur telephone, la bande de rubriques
+  // defile pour la garder visible
   if (!('IntersectionObserver' in window)) return;
   var byId = {};
   links.forEach(function(a) { byId[a.getAttribute('href').slice(1)] = a; });
+  function setCurrent(a) {
+    links.forEach(function(l) { l.classList.toggle('is-current', l === a); });
+    links.forEach(function(l) { if (l === a) l.setAttribute('aria-current', 'location'); else l.removeAttribute('aria-current'); });
+    if (a && strip.scrollWidth > strip.clientWidth) {
+      var left = a.offsetLeft - (strip.clientWidth - a.offsetWidth) / 2;
+      strip.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+    }
+  }
   var spy = new IntersectionObserver(function(entries) {
     entries.forEach(function(entry) {
-      if (!entry.isIntersecting) return;
-      links.forEach(function(a) { a.classList.remove('is-current'); a.removeAttribute('aria-current'); });
-      var a = byId[entry.target.id];
-      a.classList.add('is-current');
-      a.setAttribute('aria-current', 'location');
+      if (entry.isIntersecting) setCurrent(byId[entry.target.id] || null);
     });
   }, { rootMargin: '-45% 0px -54% 0px' });
-  Object.keys(byId).forEach(function(id) {
+  // l'accueil et la galerie n'ont pas de lien : rien de souligne
+  ['accueil', 'galerie'].concat(Object.keys(byId)).forEach(function(id) {
     var el = document.getElementById(id);
     if (el) spy.observe(el);
+  });
+})();
+
+// ===== FORMULAIRE DE REPONSE (RSVP) =====
+// Les reponses sont envoyees au formulaire Google : elles arrivent donc dans la
+// feuille Google « (réponses) », comme si l'invite avait rempli le formulaire Google.
+// Chaque question du formulaire Google a un numero « entry.xxx ».
+// Une question dont le numero est vide ('') n'est pas envoyee.
+(function() {
+  var ENTRIES = {
+    nom: 'entry.975958334',       // Votre nom et prénom
+    presence: 'entry.852751028',  // Serez-vous présent(e) à notre mariage ?
+    brunch: '',                   // Brunch du 6 juillet (question a ajouter au formulaire Google)
+    regime: ''                    // Régime alimentaire (question a ajouter au formulaire Google)
+  };
+  var form = document.getElementById('rsvpForm');
+  var thanks = document.getElementById('rsvpThanks');
+  var more = document.getElementById('rsvpMore');
+  var errorBox = document.getElementById('rsvpError');
+  var submit = document.getElementById('rsvpSubmit');
+  var nameInput = document.getElementById('rsvpName');
+
+  function checked(name) {
+    var el = form.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : '';
+  }
+  function comes() { return checked('presence').indexOf('Oui') === 0; }
+
+  // Brunch et regime : seulement pour ceux qui viennent
+  form.querySelectorAll('input[name="presence"]').forEach(function(r) {
+    r.addEventListener('change', function() { more.hidden = !comes(); clearError(r.closest('.rsvp-field')); });
+  });
+  form.querySelectorAll('input[name="brunch"]').forEach(function(r) {
+    r.addEventListener('change', function() { clearError(r.closest('.rsvp-field')); });
+  });
+  nameInput.addEventListener('input', function() { clearError(nameInput.closest('.rsvp-field')); });
+
+  function clearError(field) {
+    field.classList.remove('is-invalid');
+    if (!form.querySelector('.is-invalid')) errorBox.textContent = '';
+  }
+  function fail(field, message, focusEl) {
+    field.classList.add('is-invalid');
+    errorBox.textContent = message;
+    focusEl.focus();
+    return false;
+  }
+  function validate() {
+    form.querySelectorAll('.is-invalid').forEach(function(f) { f.classList.remove('is-invalid'); });
+    if (!nameInput.value.trim()) return fail(nameInput.closest('.rsvp-field'), 'Merci d’indiquer votre nom et prénom.', nameInput);
+    if (!checked('presence')) return fail(document.getElementById('rsvpPresence'), 'Merci d’indiquer si vous serez présent(e) au mariage.', form.querySelector('input[name="presence"]'));
+    if (comes() && !checked('brunch')) return fail(document.getElementById('rsvpBrunch'), 'Merci d’indiquer si vous serez présent(e) au brunch.', form.querySelector('input[name="brunch"]'));
+    errorBox.textContent = '';
+    return true;
+  }
+  // Regime : etiquettes cochees + precisions, en une seule reponse
+  function diet() {
+    var parts = [];
+    document.querySelectorAll('#rsvpDiet input:checked').forEach(function(c) { parts.push(c.value); });
+    var text = document.getElementById('rsvpDietText').value.trim();
+    if (text) parts.push(text);
+    return parts.length ? parts.join(', ') : 'Aucun';
+  }
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    if (!validate()) return;
+    var data = new URLSearchParams();
+    function add(key, value) { if (ENTRIES[key] && value) data.append(ENTRIES[key], value); }
+    add('nom', nameInput.value.trim());
+    add('presence', checked('presence'));
+    if (comes()) { add('brunch', checked('brunch')); add('regime', diet()); }
+
+    submit.disabled = true;
+    submit.textContent = 'Envoi en cours…';
+    // Google ne permet pas de lire sa reponse depuis un autre site (mode
+    // « no-cors ») : l'envoi est considere comme reussi s'il n'y a pas d'erreur reseau
+    fetch(form.action, { method: 'POST', mode: 'no-cors', body: data })
+      .then(function() {
+        var firstName = nameInput.value.trim().split(/\s+/)[0];
+        document.getElementById('rsvpThanksText').textContent = comes()
+          ? 'Votre réponse est bien enregistrée, ' + firstName + '. Nous avons hâte de célébrer ce jour avec vous à la Quinta dos Amores\u00a0!'
+          : 'Votre réponse est bien enregistrée, ' + firstName + '. Vous allez nous manquer, nous penserons bien à vous le 5 juillet.';
+        form.hidden = true;
+        thanks.hidden = false;
+        thanks.focus({ preventScroll: true });
+        thanks.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      })
+      .catch(function() {
+        errorBox.textContent = 'L’envoi n’a pas abouti. Vérifiez votre connexion et réessayez, ou utilisez le lien ci-dessous.';
+      })
+      .then(function() {
+        submit.disabled = false;
+        submit.textContent = 'Envoyer ma réponse';
+      });
+  });
+
+  // Une autre personne du foyer peut repondre a son tour
+  document.getElementById('rsvpAgain').addEventListener('click', function() {
+    form.reset();
+    more.hidden = true;
+    thanks.hidden = true;
+    form.hidden = false;
+    nameInput.focus();
   });
 })();
 
