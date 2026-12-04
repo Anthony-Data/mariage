@@ -36,7 +36,10 @@
     --cream: #f5f0e8;
     --brown: #5a4534;
     --text: #3a2e24;
-    --muted: #8a7a6a;
+    --muted: #6b5c4d;
+    /* Variantes plus foncees, reservees au texte : contraste >= 4.5:1 sur fond creme */
+    --sage-text: #5b6b50;
+    --terracotta-text: #8f563d;
   }
 
   html { scroll-behavior: smooth; }
@@ -84,9 +87,9 @@
     border-bottom: 1px solid rgba(122,140,110,0.15);
   }
   nav a {
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 500;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--brown);
     text-decoration: none;
@@ -251,10 +254,10 @@
   .section-alt { background: white; }
 
   .section-tag {
-    font-size: 10px;
-    letter-spacing: 0.35em;
+    font-size: 11px;
+    letter-spacing: 0.32em;
     text-transform: uppercase;
-    color: var(--sage);
+    color: var(--sage-text);
   }
 
   .section-title {
@@ -302,7 +305,7 @@
     font-size: 13px;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: var(--sage);
+    color: var(--sage-text);
   }
 
   .count-sep {
@@ -322,7 +325,7 @@
     gap: 0.8rem;
     margin-top: 0.5rem;
   }
-  .agenda-label { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+  .agenda-label { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
   .agenda-btns { display: flex; gap: 0.8rem; }
   .agenda-btn {
     display: inline-flex;
@@ -341,13 +344,13 @@
   }
   .agenda-btn-ios {
     border-color: rgba(122,140,110,0.5);
-    color: var(--sage);
+    color: var(--sage-text);
     background: var(--sage-pale);
   }
   .agenda-btn-ios:hover { background: var(--sage-light); color: white; }
   .agenda-btn-android {
     border-color: rgba(184,120,90,0.4);
-    color: var(--terracotta);
+    color: var(--terracotta-text);
     background: rgba(184,120,90,0.07);
   }
   .agenda-btn-android:hover { background: var(--terracotta); color: white; }
@@ -411,7 +414,7 @@
     align-items: center;
     gap: 5px;
     font-size: 0.78rem;
-    color: var(--terracotta);
+    color: var(--terracotta-text);
     text-decoration: none;
     letter-spacing: 0.05em;
     margin-top: 0.2rem;
@@ -420,7 +423,7 @@
 
   /* HEBERGEMENTS */
   .hotel-stars { display: flex; gap: 2px; }
-  .hotel-stars span { font-size: 11px; color: var(--terracotta); }
+  .hotel-stars span { font-size: 11px; color: var(--terracotta-text); }
 
   .hotel-name {
     font-family: 'Cormorant Garamond', serif;
@@ -434,7 +437,7 @@
     align-items: center;
     gap: 5px;
     font-size: 0.78rem;
-    color: var(--sage);
+    color: var(--sage-text);
     background: var(--sage-pale);
     padding: 3px 10px;
     border-radius: 100px;
@@ -443,14 +446,14 @@
 
   .hotel-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.65; }
 
-  .hotel-price { font-size: 0.82rem; color: var(--terracotta); font-weight: 400; }
+  .hotel-price { font-size: 0.82rem; color: var(--terracotta-text); font-weight: 400; }
 
   .hotel-link {
     display: inline-flex;
     align-items: center;
     gap: 5px;
     font-size: 0.78rem;
-    color: var(--terracotta);
+    color: var(--terracotta-text);
     text-decoration: none;
     border: 1px solid rgba(184,120,90,0.3);
     padding: 6px 14px;
@@ -460,6 +463,17 @@
     transition: background 0.2s;
   }
   .hotel-link:hover { background: rgba(184,120,90,0.08); }
+
+  .heb-note {
+    margin-top: -1.2rem;
+    max-width: 440px;
+    padding: 0 1rem;
+    text-align: center;
+    font-size: 0.78rem;
+    font-style: italic;
+    color: var(--muted);
+    line-height: 1.6;
+  }
 
   /* ===== HEBERGEMENTS — carrousel swipe ===== */
   .heb-viewport {
@@ -511,11 +525,14 @@
     background: linear-gradient(135deg, var(--sage-pale), #dde5d3);
   }
   .hotel-body {
+    flex: 1;
     padding: 1.3rem 1.4rem 1.5rem;
     display: flex;
     flex-direction: column;
     gap: 0.6rem;
   }
+  /* bouton « Reserver » aligne en bas de toutes les cartes */
+  .hotel-body .hotel-link { margin-top: auto; }
 
   /* PROGRAMME */
   .programme-days {
@@ -580,8 +597,8 @@
   .tl-time {
     display: inline-block;
     background: var(--sage-pale);
-    color: var(--sage);
-    font-size: 10px;
+    color: var(--sage-text);
+    font-size: 11px;
     font-weight: 400;
     letter-spacing: 0.12em;
     padding: 3px 10px;
@@ -708,20 +725,33 @@
 
   /* Participation au voyage de noces (mention discrete) */
   /* Meme mise en page que les autres sections (.section), sur une photo de
-     Polynesie francaise avec un voile sombre pour la lisibilite du texte blanc */
+     Polynesie francaise (bungalows sur pilotis a Moorea) avec un voile sombre
+     pour la lisibilite du texte blanc. Telephone : version 1200 px ;
+     PC : version 2400 px (voir le bloc ecrans larges), pour une photo nette */
   .gift-note {
     position: relative;
     overflow: hidden;
     text-align: center;
-    background: #2f5a63 url('images/polynesie.jpg') center / cover no-repeat;
+    background: #4a3a30 url('images/polynesie-1200.jpg') center 45% / cover no-repeat;
   }
   .gift-note::before {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(to bottom, rgba(20,40,48,0.45), rgba(20,40,48,0.62));
+    background: linear-gradient(to bottom, rgba(30,22,18,0.34), rgba(30,22,18,0.52));
   }
   .gift-note > * { position: relative; z-index: 1; }
+  /* Credit photo (licence CC BY-SA 4.0), discret en bas a droite */
+  .gift-note > .photo-credit {
+    position: absolute;
+    right: 10px;
+    bottom: 6px;
+    font-size: 9px;
+    letter-spacing: 0.04em;
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+  }
+  .gift-note > .photo-credit:hover { color: #fff; }
   .gift-note .section-tag { color: rgba(255,255,255,0.85); }
   .gift-note .section-title { color: #fff; text-shadow: 0 2px 14px rgba(0,0,0,0.3); }
   .gift-text {
@@ -851,6 +881,7 @@
   }
   .copy-btn svg { width: 13px; height: 13px; }
   .copy-btn.copied { background: var(--brown); border-color: var(--brown); color: var(--cream); }
+  .copy-btn:disabled { opacity: 0.4; cursor: default; }
 
   /* FAQ : questions qui s'ouvrent au toucher */
   .faq-list {
@@ -897,7 +928,7 @@
   }
   .faq-answer p + p { margin-top: 0.6rem; }
   .faq-answer strong { color: var(--text); font-weight: 400; }
-  .faq-answer a { color: var(--terracotta); }
+  .faq-answer a { color: var(--terracotta-text); }
 
   /* RSVP */
   .rsvp-section {
@@ -918,7 +949,7 @@
     max-width: 400px;
   }
 
-  .rsvp-eyebrow { font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--sage); }
+  .rsvp-eyebrow { font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--sage-text); }
 
   .rsvp-title {
     font-family: 'Cormorant Garamond', serif;
@@ -1205,7 +1236,7 @@
 
     /* En-tete : une seule ligne de liens, logo a gauche dans la barre */
     nav { padding: 0.9rem 2rem 0.9rem 80px; min-height: 64px; gap: 1rem 1.6rem; }
-    nav a { font-size: 11px; }
+    nav a { font-size: 13px; letter-spacing: 0.16em; }
     .nav-logo { left: 24px; height: 50px; }
 
     /* Accueil plein ecran : meme style que sur telephone (photo en vraies
@@ -1228,6 +1259,9 @@
     }
     .hero-names br { display: none; }
     .hero-names span { margin: 0 0.25em; }
+
+    /* Participation au voyage : photo haute definition pour les grands ecrans */
+    .gift-note { background-image: url('images/polynesie-2400.jpg'); background-position: center 30%; }
 
     /* Decompte : plus resserre au centre */
     .countdown-wrap { max-width: 640px; margin: 0 auto; }
@@ -1269,24 +1303,40 @@
     .gallery-arrow.prev { left: 24px; }
     .gallery-arrow.next { right: 24px; }
 
-    /* Hebergements : toutes les cartes visibles cote a cote, plus de carrousel */
-    .heb-viewport { padding: 0 2rem; }
+    /* Hebergements : toutes les cartes sur une seule ligne. Si elles ne
+       tiennent pas toutes a l'ecran, la ligne defile avec les fleches
+       (ou au pave tactile) ; sinon elle est simplement centree */
+    .heb-wrap { max-width: 1680px; margin: 0 auto; padding: 0 64px; }
+    .heb-viewport {
+      padding: 6px 0 26px;            /* place pour l'ombre des cartes */
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      scroll-snap-type: x proximity;
+      scrollbar-width: none;
+    }
+    .heb-viewport::-webkit-scrollbar { display: none; }
     .heb-track {
       transform: none !important;
-      flex-wrap: wrap;
-      justify-content: center;
+      width: max-content;
+      margin: 0 auto;                 /* centre si tout tient, sinon part du bord gauche */
       gap: 20px;
     }
-    .hotel-slide { min-width: 0; width: 300px; max-width: none; }
+    .hotel-slide { min-width: 0; width: 290px; max-width: none; scroll-snap-align: start; }
     #hebDots { display: none; }
+    .heb-arrow { top: calc(6px + 190px); transition: background 0.3s, opacity 0.3s; }
+    .heb-arrow.prev { left: 6px; }
+    .heb-arrow.next { right: 6px; }
+    .heb-arrow.is-hidden { opacity: 0; pointer-events: none; }
   }
 </style>
 </head>
 <body>
 
 <!-- Musique d'ambiance : lancee apres l'ouverture de l'enveloppe.
-     Fichier attendu : audio/marry-you.mp3 (sans fichier, rien ne s'affiche) -->
-<audio id="bgMusic" src="audio/marry-you.mp3" preload="auto"></audio>
+     Fichier attendu : audio/marry-you.mp3 (sans fichier, rien ne s'affiche).
+     preload="none" : rien n'est telecharge a l'arrivee sur le site, le morceau
+     (5,5 Mo) ne se charge qu'au toucher de l'enveloppe -->
+<audio id="bgMusic" src="audio/marry-you.mp3" preload="none"></audio>
 <button class="music-toggle" id="musicToggle" aria-label="Couper la musique"></button>
 
 <!-- ======= ENVELOPPE D'INVITATION ======= -->
@@ -1526,86 +1576,88 @@
   <h2 class="section-title">Hébergements proches</h2>
 
   <div class="heb-wrap">
-  <div class="heb-viewport">
+  <div class="heb-viewport" id="hebViewport">
     <div class="heb-track" id="hebTrack">
 
       <div class="hotel-slide">
         <div class="hotel-photo">
-          <img src="images/hotel1.jpg" alt="Bairro Alto Hotel" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-          <div class="hotel-photo-placeholder" style="display:none">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7a8c6e" stroke-width="1.2"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h.01M15 9h.01M9 13h.01M15 13h.01M10 21v-4h4v4"/></svg>
-            <span>Photo à venir</span>
-          </div>
+          <img src="images/hotel-paredes-design.jpg" alt="Façade du Paredes Design Hotel" width="800" height="500" loading="lazy" decoding="async">
         </div>
         <div class="hotel-body">
-          <div class="hotel-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
-          <p class="hotel-name">Bairro Alto Hotel</p>
-          <span class="hotel-distance">🚗 ~45 min de la Quinta</span>
-          <p class="hotel-desc">Hôtel boutique iconique de Lisbonne avec vue panoramique sur la ville, terrasse et restaurant gastronomique. Élégance portugaise au sommet.</p>
-          <p class="hotel-price">À partir de 350 € / nuit</p>
-          <a href="https://www.bairroaltohotel.com" target="_blank" rel="noopener" class="hotel-link">Réserver ↗</a>
+          <div class="hotel-stars" role="img" aria-label="3 étoiles"><span>★</span><span>★</span><span>★</span></div>
+          <p class="hotel-name">Paredes Design Hotel</p>
+          <span class="hotel-distance">🚗 ~2 min de la Quinta</span>
+          <p class="hotel-desc">Le plus proche : dans le même village de Mouriz, à 1 km du domaine. Hôtel moderne et simple, avec restaurant et bar, idéal pour rentrer facilement après la soirée.</p>
+          <p class="hotel-price">À partir de ~70 € / nuit</p>
+          <a href="https://www.booking.com/hotel/pt/paredes-design.fr.html" target="_blank" rel="noopener" class="hotel-link">Réserver ↗</a>
         </div>
       </div>
 
       <div class="hotel-slide">
         <div class="hotel-photo">
-          <img src="images/hotel2.jpg" alt="Quinta da Bela Vista" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-          <div class="hotel-photo-placeholder" style="display:none">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7a8c6e" stroke-width="1.2"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h.01M15 9h.01M9 13h.01M15 13h.01M10 21v-4h4v4"/></svg>
-            <span>Photo à venir</span>
-          </div>
+          <img src="images/hotel-penafiel-park.jpg" alt="Piscine extérieure du Penafiel Park Hotel & Spa au coucher du soleil" width="800" height="500" loading="lazy" decoding="async">
         </div>
         <div class="hotel-body">
-          <div class="hotel-stars"><span>★</span><span>★</span><span>★</span><span>★</span></div>
-          <p class="hotel-name">Quinta da Bela Vista</p>
-          <span class="hotel-distance">🚗 ~20 min de la Quinta</span>
-          <p class="hotel-desc">Manoir historique niché dans la nature, avec piscine et jardins romantiques. Ambiance intime et authentique, idéale pour un week-end de fête.</p>
-          <p class="hotel-price">À partir de 180 € / nuit</p>
-          <a href="https://www.belavistalisboa.com" target="_blank" rel="noopener" class="hotel-link">Réserver ↗</a>
-        </div>
-      </div>
-
-      <div class="hotel-slide">
-        <div class="hotel-photo">
-          <img src="images/hotel3.jpg" alt="Penha Longa Resort" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-          <div class="hotel-photo-placeholder" style="display:none">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7a8c6e" stroke-width="1.2"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h.01M15 9h.01M9 13h.01M15 13h.01M10 21v-4h4v4"/></svg>
-            <span>Photo à venir</span>
-          </div>
-        </div>
-        <div class="hotel-body">
-          <div class="hotel-stars"><span>★</span><span>★</span><span>★</span><span>★</span></div>
-          <p class="hotel-name">Penha Longa Resort</p>
-          <span class="hotel-distance">🚗 ~30 min de la Quinta</span>
-          <p class="hotel-desc">Resort luxueux au cœur de la Serra de Sintra, avec spa, golf et plusieurs restaurants. Un cadre naturel exceptionnel pour prolonger le week-end.</p>
-          <p class="hotel-price">À partir de 250 € / nuit</p>
-          <a href="https://www.penhalonga.com" target="_blank" rel="noopener" class="hotel-link">Réserver ↗</a>
-        </div>
-      </div>
-
-      <div class="hotel-slide">
-        <div class="hotel-photo">
-          <img src="images/hotel4.jpg" alt="Hotel Sintra Jardim" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-          <div class="hotel-photo-placeholder" style="display:none">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7a8c6e" stroke-width="1.2"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h.01M15 9h.01M9 13h.01M15 13h.01M10 21v-4h4v4"/></svg>
-            <span>Photo à venir</span>
-          </div>
-        </div>
-        <div class="hotel-body">
-          <div class="hotel-stars"><span>★</span><span>★</span><span>★</span></div>
-          <p class="hotel-name">Hotel Sintra Jardim</p>
+          <div class="hotel-stars" role="img" aria-label="4 étoiles"><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p class="hotel-name">Penafiel Park Hotel &amp; Spa</p>
           <span class="hotel-distance">🚗 ~15 min de la Quinta</span>
-          <p class="hotel-desc">Option charmante et abordable au cœur de Sintra. Confortable, bien situé et à deux pas des sites classés UNESCO.</p>
-          <p class="hotel-price">À partir de 90 € / nuit</p>
-          <a href="https://www.sintrahotels.com" target="_blank" rel="noopener" class="hotel-link">Réserver ↗</a>
+          <p class="hotel-desc">Hôtel contemporain en bordure du parc de Penafiel, avec spa, piscines intérieure et extérieure et parking gratuit. Pratique pour les familles.</p>
+          <p class="hotel-price">À partir de ~110 € / nuit</p>
+          <a href="https://www.penafielparkhotelspa.com/fr" target="_blank" rel="noopener" class="hotel-link">Réserver ↗</a>
+        </div>
+      </div>
+
+      <div class="hotel-slide">
+        <div class="hotel-photo">
+          <img src="images/hotel-quinta-das-quintaes.jpg" alt="La Quinta das Quintães au milieu des vignes" width="800" height="500" loading="lazy" decoding="async">
+        </div>
+        <div class="hotel-body">
+          <div class="hotel-stars" role="img" aria-label="4 étoiles"><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p class="hotel-name">Quinta das Quintães</p>
+          <span class="hotel-distance">🚗 ~20 min de la Quinta</span>
+          <p class="hotel-desc">Hôtel rural de charme au milieu des vignes, à Valpedre (Penafiel). Seulement 10 chambres, piscine et petit-déjeuner inclus : à réserver tôt !</p>
+          <p class="hotel-price">À partir de ~120 € / nuit</p>
+          <a href="https://www.quintadasquintaes.com.pt/fr/Homepage.aspx" target="_blank" rel="noopener" class="hotel-link">Réserver ↗</a>
+        </div>
+      </div>
+
+      <div class="hotel-slide">
+        <div class="hotel-photo">
+          <img src="images/hotel-casa-da-calcada.jpg" alt="Façade jaune de la Casa da Calçada à Amarante" width="800" height="500" loading="lazy" decoding="async">
+        </div>
+        <div class="hotel-body">
+          <div class="hotel-stars" role="img" aria-label="5 étoiles"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p class="hotel-name">Casa da Calçada</p>
+          <span class="hotel-distance">🚗 ~30 min · Amarante</span>
+          <p class="hotel-desc">Palais du XVIᵉ siècle (Relais &amp; Châteaux) au bord du fleuve Tâmega, dans la jolie ville d'Amarante. Restaurant gastronomique, spa et jardins : l'adresse d'exception.</p>
+          <p class="hotel-price">À partir de ~250 € / nuit</p>
+          <a href="https://www.casadacalcada.com/fr" target="_blank" rel="noopener" class="hotel-link">Réserver ↗</a>
+        </div>
+      </div>
+
+      <div class="hotel-slide">
+        <div class="hotel-photo">
+          <img src="images/hotel-pestana-porto.jpg" alt="Vue sur le Douro et le pont Dom-Luís depuis un balcon du Pestana Vintage Porto" width="800" height="500" loading="lazy" decoding="async">
+        </div>
+        <div class="hotel-body">
+          <div class="hotel-stars" role="img" aria-label="5 étoiles"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p class="hotel-name">Pestana Vintage Porto</p>
+          <span class="hotel-distance">🚗 ~40 min · Porto</span>
+          <p class="hotel-desc">Sur les quais de la Ribeira, face au pont Dom-Luís. Pour profiter de Porto avant ou après le mariage, au cœur de la vieille ville.</p>
+          <p class="hotel-price">À partir de ~150 € / nuit</p>
+          <a href="https://www.pestana.com/fr/hotel/pestana-porto" target="_blank" rel="noopener" class="hotel-link">Réserver ↗</a>
         </div>
       </div>
 
     </div>
   </div>
+  <!-- PC : fleches pour faire defiler les hotels quand ils ne tiennent pas tous a l'ecran -->
+  <button class="gallery-arrow heb-arrow prev" id="hebPrev" aria-label="Hôtels précédents">‹</button>
+  <button class="gallery-arrow heb-arrow next" id="hebNext" aria-label="Hôtels suivants">›</button>
   <button class="carousel-restart" id="hebRestart" aria-label="Revenir au premier hôtel"></button>
   </div>
   <div class="gallery-dots" id="hebDots"></div>
+  <p class="heb-note">Prix indicatifs pour une chambre double, à vérifier selon vos dates. En juillet, pensez à réserver tôt !</p>
 </section>
 
 <!-- RSVP -->
@@ -1627,9 +1679,12 @@
   <h2 class="section-title">Participation à notre voyage</h2>
   <p class="gift-text">Pour tous ceux qui nous l'ont demandé, une urne sera présente sur place, et il est aussi possible de participer par virement.</p>
   <button class="gift-btn" id="ribOpen">Voir notre RIB</button>
+  <a class="photo-credit" href="https://commons.wikimedia.org/wiki/File:%C3%9Cberwasserbungalows_des_Hilton_Moorea.jpg" target="_blank" rel="noopener">Photo : Hakilon, CC BY-SA 4.0</a>
 </section>
 
-<!-- Fenetre du RIB (IBAN a copier) -->
+<!-- Fenetre du RIB (IBAN a copier).
+     L'IBAN n'est pas ecrit dans la page : il est charge depuis data/rib.json
+     seulement quand un invite ouvre la fenetre -->
 <div id="ribModal" role="dialog" aria-modal="true" aria-labelledby="ribModalTitle">
   <div class="modal-card">
     <button class="modal-close" id="ribModalClose" aria-label="Fermer">×</button>
@@ -1639,8 +1694,8 @@
         <span class="pay-avatar">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg>
         </span>
-        <div class="pay-info"><small>IBAN</small><span><span class="nb">FR76 1027 8060 0600</span> <span class="nb">0212 9600 168</span></span></div>
-        <button class="copy-btn" data-copy="FR7610278060060002129600168"></button>
+        <div class="pay-info"><small>IBAN</small><span id="ibanValue" aria-live="polite">Chargement…</span></div>
+        <button class="copy-btn" id="ibanCopy" disabled></button>
       </div>
     </div>
   </div>
@@ -1710,70 +1765,70 @@
       <!-- Ordre : anciennes et nouvelles photos en alternance,
            jamais deux photos noir et blanc a la suite -->
       <div class="gallery-slide">
-        <img src="images/bisous_a_genoux.jpg" alt="La demande en mariage devant un cœur de roses rouges" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <img src="images/bisous_a_genoux.jpg" loading="lazy" decoding="async" alt="La demande en mariage devant un cœur de roses rouges" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
         <div class="gallery-slide-placeholder" style="display:none">
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7a8c6e" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
           <span>Photo</span>
         </div>
       </div>
       <div class="gallery-slide">
-        <img src="images/riviere.jpg" style="object-position: center 12%" alt="Yona et Anthony front contre front au bord de l'eau" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <img src="images/riviere.jpg" loading="lazy" decoding="async" style="object-position: center 12%" alt="Yona et Anthony front contre front au bord de l'eau" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
         <div class="gallery-slide-placeholder" style="display:none">
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7a8c6e" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
           <span>Photo</span>
         </div>
       </div>
       <div class="gallery-slide">
-        <img src="images/photo_couverture.jpg" alt="Yona et Anthony main dans la main face au coucher de soleil" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <img src="images/photo_couverture.jpg" loading="lazy" decoding="async" alt="Yona et Anthony main dans la main face au coucher de soleil" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
         <div class="gallery-slide-placeholder" style="display:none">
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7a8c6e" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
           <span>Photo</span>
         </div>
       </div>
       <div class="gallery-slide">
-        <img src="images/porte_nb.jpg" style="object-position: center 10%" alt="Yona et Anthony dans l'encadrement d'une porte, en noir et blanc" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <img src="images/porte_nb.jpg" loading="lazy" decoding="async" style="object-position: center 10%" alt="Yona et Anthony dans l'encadrement d'une porte, en noir et blanc" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
         <div class="gallery-slide-placeholder" style="display:none">
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7a8c6e" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
           <span>Photo</span>
         </div>
       </div>
       <div class="gallery-slide">
-        <img src="images/regard_soleil.jpg" alt="Yona et Anthony enlacés au coucher du soleil" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <img src="images/regard_soleil.jpg" loading="lazy" decoding="async" alt="Yona et Anthony enlacés au coucher du soleil" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
         <div class="gallery-slide-placeholder" style="display:none">
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7a8c6e" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
           <span>Photo</span>
         </div>
       </div>
       <div class="gallery-slide">
-        <img src="images/allee_nb.jpg" style="object-position: center 10%" alt="Yona et Anthony souriants dans une allée, en noir et blanc" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <img src="images/allee_nb.jpg" loading="lazy" decoding="async" style="object-position: center 10%" alt="Yona et Anthony souriants dans une allée, en noir et blanc" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
         <div class="gallery-slide-placeholder" style="display:none">
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7a8c6e" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
           <span>Photo</span>
         </div>
       </div>
       <div class="gallery-slide">
-        <img src="images/bague.jpg" alt="La bague de fiançailles dans son écrin, entourée de pétales de roses" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <img src="images/bague.jpg" loading="lazy" decoding="async" alt="La bague de fiançailles dans son écrin, entourée de pétales de roses" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
         <div class="gallery-slide-placeholder" style="display:none">
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7a8c6e" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
           <span>Photo</span>
         </div>
       </div>
       <div class="gallery-slide">
-        <img src="images/fenetre.jpg" style="object-position: center 12%" alt="Yona et Anthony à la fenêtre, regardant au loin" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <img src="images/fenetre.jpg" loading="lazy" decoding="async" style="object-position: center 12%" alt="Yona et Anthony à la fenêtre, regardant au loin" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
         <div class="gallery-slide-placeholder" style="display:none">
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7a8c6e" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
           <span>Photo</span>
         </div>
       </div>
       <div class="gallery-slide">
-        <img src="images/noir_et_blanc.jpeg" alt="Yona et Anthony souriants, en noir et blanc" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <img src="images/noir_et_blanc.jpeg" loading="lazy" decoding="async" alt="Yona et Anthony souriants, en noir et blanc" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
         <div class="gallery-slide-placeholder" style="display:none">
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7a8c6e" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
           <span>Photo</span>
         </div>
       </div>
       <div class="gallery-slide">
-        <img src="images/mairie.jpg" style="object-position: center 6%" alt="Yona et Anthony souriants devant la mairie" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <img src="images/mairie.jpg" loading="lazy" decoding="async" style="object-position: center 6%" alt="Yona et Anthony souriants devant la mairie" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
         <div class="gallery-slide-placeholder" style="display:none">
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7a8c6e" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
           <span>Photo</span>
@@ -1944,8 +1999,20 @@ function shiftFor(idx) {
   return shift;
 }
 
+// Photos en chargement differe : quand la galerie approche, on charge la
+// photo affichee et les deux suivantes, pour qu'elles soient pretes a defiler
+var galleryNear = false;
+function preloadAround(idx) {
+  if (!galleryNear) return;
+  for (var k = idx; k <= idx + 2 && k < slides.length; k++) {
+    var img = slides[k].querySelector('img');
+    if (img) img.loading = 'eager';
+  }
+}
+
 function goTo(idx) {
   current = Math.max(0, Math.min(idx, slides.length - 1));
+  preloadAround(current);
   track.style.transform = 'translateX(' + (-shiftFor(current)) + 'px)';
   slides.forEach(function(s, i){ s.classList.toggle('active', i === current); });
   // Bouton « revenir au debut » visible seulement sur la derniere photo
@@ -1998,6 +2065,13 @@ function jumpTo(idx) {
 var gallerySection = document.getElementById('galerie');
 var galleryShown = false;
 if ('IntersectionObserver' in window && gallerySection) {
+  var nearObserver = new IntersectionObserver(function(entries){
+    if (!entries[0].isIntersecting) return;
+    galleryNear = true;
+    preloadAround(current);
+    nearObserver.disconnect();
+  }, { rootMargin: '800px 0px' });
+  nearObserver.observe(gallerySection);
   var galleryObserver = new IntersectionObserver(function(entries){
     entries.forEach(function(entry){
       if (entry.intersectionRatio >= 0.6) {
@@ -2126,7 +2200,39 @@ envOverlay.addEventListener('click', openEnvelope);
 // ===== RIB : fenetre et bouton Copier =====
 (function() {
   var modal = document.getElementById('ribModal');
-  document.getElementById('ribOpen').addEventListener('click', function() { modal.classList.add('open'); });
+  var ibanValue = document.getElementById('ibanValue');
+  var ibanCopy = document.getElementById('ibanCopy');
+  var ibanLoaded = false, ibanLoading = false;
+
+  // IBAN affiche par groupes de 4, en deux moities qui ne se coupent pas
+  function showIban(iban) {
+    var groups = iban.replace(/\s+/g, '').match(/.{1,4}/g);
+    var half = Math.ceil(groups.length / 2);
+    ibanValue.innerHTML = '';
+    [groups.slice(0, half), groups.slice(half)].forEach(function(part, i) {
+      var span = document.createElement('span');
+      span.className = 'nb';
+      span.textContent = part.join(' ');
+      if (i) ibanValue.appendChild(document.createTextNode(' '));
+      ibanValue.appendChild(span);
+    });
+    ibanCopy.setAttribute('data-copy', iban.replace(/\s+/g, ''));
+    ibanCopy.disabled = false;
+  }
+
+  // Chargement de l'IBAN a la premiere ouverture de la fenetre
+  function loadIban() {
+    if (ibanLoaded || ibanLoading) return;
+    ibanLoading = true;
+    ibanValue.textContent = 'Chargement…';
+    fetch('data/rib.json', { cache: 'no-store' })
+      .then(function(r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function(d) { ibanLoaded = true; showIban(d.iban); })
+      .catch(function() { ibanValue.textContent = 'Connexion impossible, fermez et réessayez.'; })
+      .then(function() { ibanLoading = false; });
+  }
+
+  document.getElementById('ribOpen').addEventListener('click', function() { modal.classList.add('open'); loadIban(); });
   function close() { modal.classList.remove('open'); resetBtns(); }
   document.getElementById('ribModalClose').addEventListener('click', close);
   modal.addEventListener('click', function(e) { if (e.target === modal) close(); });
@@ -2169,9 +2275,12 @@ envOverlay.addEventListener('click', openEnvelope);
 
 // ===== Carrousel HEBERGEMENTS (glissement + points) =====
 (function() {
-  var viewport = document.querySelector('.heb-viewport');
+  var viewport = document.getElementById('hebViewport');
   var track = document.getElementById('hebTrack');
   if (!viewport || !track) return;
+  var wideQuery = window.matchMedia('(min-width: 768px)');
+  var prevBtn = document.getElementById('hebPrev');
+  var nextBtn = document.getElementById('hebNext');
   var dotsContainer = document.getElementById('hebDots');
   var restart = document.getElementById('hebRestart');
   var slides = track.querySelectorAll('.hotel-slide');
@@ -2180,7 +2289,43 @@ envOverlay.addEventListener('click', openEnvelope);
   function computeW() { if (slides[0]) slideW = slides[0].offsetWidth; }
   function shiftFor(idx) { computeW(); return idx * (slideW + gap); }
   computeW();
-  window.addEventListener('resize', function(){ goTo(current); });
+  window.addEventListener('resize', function(){
+    // de retour sur un petit ecran : on repart d'une ligne non defilee
+    if (!wideQuery.matches) viewport.scrollLeft = 0;
+    goTo(current);
+    updateArrows();
+  });
+
+  // PC : fleches qui font defiler la ligne d'hotels d'un "ecran" de cartes
+  function updateArrows() {
+    if (!wideQuery.matches) return;
+    var max = viewport.scrollWidth - viewport.clientWidth;
+    prevBtn.classList.toggle('is-hidden', viewport.scrollLeft <= 2);
+    nextBtn.classList.toggle('is-hidden', viewport.scrollLeft >= max - 2);
+  }
+  function page() {
+    computeW();
+    var step = slideW + 20;
+    return step * Math.max(1, Math.floor((viewport.clientWidth + 20) / step));
+  }
+  prevBtn.addEventListener('click', function(){ viewport.scrollBy({ left: -page(), behavior: 'smooth' }); });
+  nextBtn.addEventListener('click', function(){ viewport.scrollBy({ left: page(), behavior: 'smooth' }); });
+  viewport.addEventListener('scroll', updateArrows, { passive: true });
+  window.addEventListener('load', updateArrows);
+  updateArrows();
+
+  // Photos des hotels : chargees un peu avant d'arriver sur la section
+  // (en carrousel, les cartes cachees sur le cote ne se chargeraient sinon
+  // qu'au moment d'apparaitre)
+  var hebSection = document.getElementById('hebergement');
+  if ('IntersectionObserver' in window && hebSection) {
+    var hebIo = new IntersectionObserver(function(entries) {
+      if (!entries[0].isIntersecting) return;
+      track.querySelectorAll('img').forEach(function(img){ img.loading = 'eager'; });
+      hebIo.disconnect();
+    }, { rootMargin: '600px 0px' });
+    hebIo.observe(hebSection);
+  }
 
   slides.forEach(function(_, i) {
     var dot = document.createElement('div');
@@ -2243,6 +2388,9 @@ envOverlay.addEventListener('click', openEnvelope);
     Array.prototype.forEach.call(section.children, function(el, i) {
       // elements masques a cette taille d'ecran (ex. points des hotels sur PC) : pas d'effet
       if (!el.getClientRects().length) return;
+      // elements poses en absolu (ex. credit photo) : pas d'effet, ils seraient
+      // decales hors de la section et ne s'afficheraient jamais
+      if (getComputedStyle(el).position === 'absolute') return;
       el.classList.add('reveal');
       // leger decalage entre les elements d'une meme section
       el.style.transitionDelay = (Math.min(i, 4) * 90) + 'ms';
