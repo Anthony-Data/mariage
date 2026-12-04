@@ -425,11 +425,35 @@ nav { overflow: visible; }
 }
 .hotel-link:hover { background: rgba(184,120,90,0.08); }
 
-/* Badges de distance (Quinta et Porto) cote a cote */
-.hotel-distances { display: flex; flex-wrap: wrap; gap: 6px; }
+/* Temps de trajet (Quinta et Porto) : des boutons qui ouvrent l'itineraire */
+.hotel-distances { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.hotel-distances-label {
+  flex-basis: 100%;
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+a.hotel-distance {
+  text-decoration: none;
+  border: 1px solid rgba(91,107,80,0.35);
+  padding: 4px 9px 4px 10px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+/* fleche a droite : indique que le badge s'ouvre */
+a.hotel-distance::after {
+  content: '›';
+  font-size: 1rem;
+  line-height: 0.7;
+  margin-left: 2px;
+}
+a.hotel-distance:hover { background: #dbe3d3; border-color: rgba(91,107,80,0.6); }
 .hotel-distance-porto { color: var(--brown); background: rgba(90,69,52,0.07); }
+a.hotel-distance.hotel-distance-porto { border-color: rgba(90,69,52,0.25); }
+a.hotel-distance.hotel-distance-porto:hover { background: rgba(90,69,52,0.14); border-color: rgba(90,69,52,0.5); }
 
-/* Boutons « Reserver » et « Itineraire » sur une ligne, en bas de la carte */
+/* Bouton « Reserver » en bas de la carte */
 .hotel-actions {
   display: flex;
   flex-wrap: wrap;
@@ -438,12 +462,6 @@ nav { overflow: visible; }
   padding-top: 0.3rem;
 }
 .hotel-actions .hotel-link { margin-top: 0; }
-.hotel-route {
-  color: var(--sage-text);
-  border-color: rgba(122,140,110,0.4);
-}
-.hotel-route:hover { background: var(--sage-pale); }
-.hotel-route svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.8; }
 
 .heb-note {
   margin-top: -1.2rem;
