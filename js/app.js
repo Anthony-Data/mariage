@@ -552,7 +552,7 @@ envOverlay.addEventListener('click', openEnvelope);
   }
   function comes() { return checked('presence').indexOf('Oui') === 0; }
 
-  // Brunch et regime : seulement pour ceux qui viennent
+  // Brunch et regime : visibles d'emblee, masques si l'invite ne vient pas
   form.querySelectorAll('input[name="presence"]').forEach(function(r) {
     r.addEventListener('change', function() { more.hidden = !comes(); clearError(r.closest('.rsvp-field')); });
   });
@@ -624,7 +624,7 @@ envOverlay.addEventListener('click', openEnvelope);
   // Une autre personne du foyer peut repondre a son tour
   document.getElementById('rsvpAgain').addEventListener('click', function() {
     form.reset();
-    more.hidden = true;
+    more.hidden = false;
     thanks.hidden = true;
     form.hidden = false;
     nameInput.focus();
