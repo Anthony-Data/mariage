@@ -47,18 +47,53 @@
 <!-- MAIN (mobile) -->
 <div id="main-content">
 
-<!-- NAV -->
-<nav>
-  <img src="images/logo_nav.png" class="nav-logo" alt="Logo Y&amp;A" id="navLogo">
-  <a href="#accueil">Accueil</a>
-  <a href="#decompte">Décompte</a>
-  <a href="#lieu">Lieu</a>
-  <a href="#programme">Programme</a>
-  <a href="#tenue">Tenue</a>
-  <a href="#hebergement">Hôtels</a>
-  <a href="#rsvp">RSVP</a>
-  <a href="#faq">FAQ</a>
-</nav>
+<!-- EN-TETE : logo et bouton « Menu » flottants (plus de bandeau) -->
+<header class="site-header" id="siteHeader">
+  <a href="#accueil" class="header-logo" aria-label="Revenir en haut de la page">
+    <img src="images/logo_nav.png" alt="">
+  </a>
+  <button class="menu-btn" id="menuOpen" aria-expanded="false" aria-controls="siteMenu">
+    <span class="menu-btn-label">Menu</span>
+    <span class="menu-btn-icon" aria-hidden="true"><i></i><i></i></span>
+  </button>
+</header>
+
+<!-- MENU plein ecran (photo du couple a gauche sur PC) -->
+<div class="site-menu" id="siteMenu" role="dialog" aria-modal="true" aria-label="Menu du site" aria-hidden="true">
+  <div class="menu-photo" aria-hidden="true">
+    <p class="menu-photo-names">Yona <span>&amp;</span> Anthony</p>
+  </div>
+  <div class="menu-panel">
+    <svg class="menu-branch" viewBox="0 0 300 300" aria-hidden="true">
+      <g fill="none" stroke="#7a8c6e" stroke-width="1.2">
+        <path d="M60,280 Q80,200 120,150 Q150,110 200,80"/>
+        <path d="M120,150 Q90,120 60,130"/><path d="M120,150 Q130,110 160,100"/>
+        <path d="M150,200 Q120,180 100,190"/><path d="M150,200 Q155,165 180,155"/>
+        <path d="M180,250 Q160,230 140,240"/><path d="M180,250 Q185,215 210,205"/>
+        <ellipse cx="55" cy="128" rx="18" ry="10" transform="rotate(-30 55 128)" fill="#b5c4a5" stroke="none" opacity="0.6"/>
+        <ellipse cx="162" cy="98" rx="16" ry="9" transform="rotate(10 162 98)" fill="#b5c4a5" stroke="none" opacity="0.5"/>
+        <ellipse cx="96" cy="188" rx="15" ry="8" transform="rotate(-20 96 188)" fill="#b5c4a5" stroke="none" opacity="0.5"/>
+        <circle cx="200" cy="78" r="4" fill="#b8785a" opacity="0.7" stroke="none"/>
+      </g>
+    </svg>
+    <button class="menu-close" id="menuClose" aria-label="Fermer le menu"></button>
+    <p class="menu-eyebrow">Yona &amp; Anthony · 5 juillet 2027</p>
+    <ol class="menu-list">
+      <li><a href="#accueil"><span class="menu-num">01</span><span class="menu-label">Accueil</span></a></li>
+      <li><a href="#decompte"><span class="menu-num">02</span><span class="menu-label">Le décompte</span></a></li>
+      <li><a href="#lieu"><span class="menu-num">03</span><span class="menu-label">Le lieu</span></a></li>
+      <li><a href="#programme"><span class="menu-num">04</span><span class="menu-label">Le programme</span></a></li>
+      <li><a href="#tenue"><span class="menu-num">05</span><span class="menu-label">Code vestimentaire</span></a></li>
+      <li><a href="#hebergement"><span class="menu-num">06</span><span class="menu-label">Hébergements</span></a></li>
+      <li><a href="#rsvp"><span class="menu-num">07</span><span class="menu-label">Votre réponse</span></a></li>
+      <li><a href="#cadeau"><span class="menu-num">08</span><span class="menu-label">Notre voyage</span></a></li>
+      <li><a href="#faq"><span class="menu-num">09</span><span class="menu-label">Accès &amp; transports</span></a></li>
+      <li><a href="#galerie"><span class="menu-num">10</span><span class="menu-label">Nous deux</span></a></li>
+    </ol>
+    <a href="#rsvp" class="menu-cta">Confirmer ma présence</a>
+    <p class="menu-foot">Quinta dos Amores · Portugal</p>
+  </div>
+</div>
 
 <!-- HERO -->
 <section class="hero" id="accueil">
@@ -374,12 +409,13 @@
   <div class="rsvp-inner">
     <p class="rsvp-eyebrow">Répondez à notre invitation</p>
     <h2 class="rsvp-title">Serez-vous des nôtres ?</h2>
-    <p class="rsvp-sub">Merci de confirmer votre présence avant le <strong>1er mai 2027</strong> en remplissant notre formulaire.</p>
-    <a href="https://docs.google.com/forms/d/e/1FAIpQLScy4kZiEVwSzxWcwiVhOwIv8KgcDMKoxDZKW4Gft0O1YKWInw/viewform" target="_blank" rel="noopener" class="rsvp-btn">
-      Confirmer ma présence
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-    </a>
+    <p class="rsvp-sub">Merci de confirmer votre présence avant le <strong>1er mai 2027</strong> en remplissant le formulaire ci-dessous.</p>
   </div>
+  <!-- Formulaire Google integre directement dans la page -->
+  <div class="rsvp-form">
+    <iframe src="https://docs.google.com/forms/d/e/1FAIpQLScy4kZiEVwSzxWcwiVhOwIv8KgcDMKoxDZKW4Gft0O1YKWInw/viewform?embedded=true&amp;hl=fr" title="Formulaire de confirmation de présence" loading="lazy">Chargement du formulaire…</iframe>
+  </div>
+  <a href="https://docs.google.com/forms/d/e/1FAIpQLScy4kZiEVwSzxWcwiVhOwIv8KgcDMKoxDZKW4Gft0O1YKWInw/viewform" target="_blank" rel="noopener" class="rsvp-alt">Le formulaire ne s'affiche pas ? Ouvrez-le dans une nouvelle page ↗</a>
 </section>
 
 <!-- PARTICIPATION AU VOYAGE DE NOCES (mention discrete, a titre informatif) -->

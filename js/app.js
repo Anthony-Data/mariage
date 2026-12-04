@@ -496,6 +496,83 @@ envOverlay.addEventListener('click', openEnvelope);
   restart.addEventListener('click', function(){ goTo(0); });
 })();
 
+// ===== EN-TETE FLOTTANT ET MENU PLEIN ECRAN =====
+(function() {
+  var header = document.getElementById('siteHeader');
+  var menu = document.getElementById('siteMenu');
+  var openBtn = document.getElementById('menuOpen');
+  var closeBtn = document.getElementById('menuClose');
+  var links = menu.querySelectorAll('.menu-list a');
+  var root = document.documentElement;
+
+  function isOpen() { return menu.classList.contains('is-open'); }
+
+  function openMenu() {
+    menu.classList.add('is-open');
+    menu.setAttribute('aria-hidden', 'false');
+    openBtn.setAttribute('aria-expanded', 'true');
+    root.classList.add('menu-open');
+    closeBtn.focus({ preventScroll: true });
+  }
+  function closeMenu(restoreFocus) {
+    menu.classList.remove('is-open');
+    menu.setAttribute('aria-hidden', 'true');
+    openBtn.setAttribute('aria-expanded', 'false');
+    root.classList.remove('menu-open');
+    if (restoreFocus) openBtn.focus({ preventScroll: true });
+  }
+
+  openBtn.addEventListener('click', openMenu);
+  closeBtn.addEventListener('click', function() { closeMenu(true); });
+  // Un lien du menu ferme le menu ; le navigateur defile ensuite jusqu'a la
+  // rubrique (la page est deja debloquee a ce moment-la)
+  menu.querySelectorAll('a[href^="#"]').forEach(function(a) {
+    a.addEventListener('click', function() { closeMenu(false); });
+  });
+
+  document.addEventListener('keydown', function(e) {
+    if (!isOpen()) return;
+    if (e.key === 'Escape') { closeMenu(true); return; }
+    // le clavier reste dans le menu tant qu'il est ouvert
+    if (e.key === 'Tab') {
+      var f = menu.querySelectorAll('button, a[href]');
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  // Le logo et le bouton s'effacent quand on descend, reviennent quand on remonte
+  var lastY = window.scrollY;
+  window.addEventListener('scroll', function() {
+    var y = window.scrollY;
+    if (isOpen()) { lastY = y; return; }
+    if (y < 120 || y < lastY - 6) header.classList.remove('is-hidden');
+    else if (y > lastY + 6) header.classList.add('is-hidden');
+    if (Math.abs(y - lastY) > 6) lastY = y;
+  }, { passive: true });
+  // au clavier, l'en-tete reapparait quand le bouton recoit le focus
+  openBtn.addEventListener('focus', function() { header.classList.remove('is-hidden'); });
+
+  // Rubrique en cours, mise en valeur dans le menu
+  if (!('IntersectionObserver' in window)) return;
+  var byId = {};
+  links.forEach(function(a) { byId[a.getAttribute('href').slice(1)] = a; });
+  var spy = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (!entry.isIntersecting) return;
+      links.forEach(function(a) { a.classList.remove('is-current'); a.removeAttribute('aria-current'); });
+      var a = byId[entry.target.id];
+      a.classList.add('is-current');
+      a.setAttribute('aria-current', 'location');
+    });
+  }, { rootMargin: '-45% 0px -54% 0px' });
+  Object.keys(byId).forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) spy.observe(el);
+  });
+})();
+
 // ===== APPARITION DES SECTIONS AU DEFILEMENT =====
 // Le contenu de chaque section (hors accueil) apparait en fondu en entrant a l'ecran.
 (function() {
