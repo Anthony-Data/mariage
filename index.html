@@ -115,6 +115,9 @@
   /* Telephone : photo pleine page, texte blanc en bas sur un degrade sombre */
   .hero {
     min-height: 100vh;
+    /* hauteur de l'ecran VISIBLE a l'arrivee (barres du navigateur comprises) :
+       sur iPhone, 100vh depasse sous la barre de Safari et cache le bas du texte */
+    min-height: 100svh;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -142,6 +145,11 @@
     background-position: center;
     background-repeat: no-repeat;
     z-index: 0;
+  }
+  /* Telephone en portrait : photo un peu agrandie et calee en bas, pour
+     rogner le haut du ciel et mieux remplir l'ecran avec les maries */
+  @media (max-width: 767px) and (max-aspect-ratio: 2/3) {
+    .hero-bg { background-size: auto 112%; background-position: center bottom; }
   }
   .hero-bg::after {
     content: '';
@@ -464,6 +472,26 @@
   }
   .hotel-link:hover { background: rgba(184,120,90,0.08); }
 
+  /* Badges de distance (Quinta et Porto) cote a cote */
+  .hotel-distances { display: flex; flex-wrap: wrap; gap: 6px; }
+  .hotel-distance-porto { color: var(--brown); background: rgba(90,69,52,0.07); }
+
+  /* Boutons « Reserver » et « Itineraire » sur une ligne, en bas de la carte */
+  .hotel-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 0.3rem;
+  }
+  .hotel-actions .hotel-link { margin-top: 0; }
+  .hotel-route {
+    color: var(--sage-text);
+    border-color: rgba(122,140,110,0.4);
+  }
+  .hotel-route:hover { background: var(--sage-pale); }
+  .hotel-route svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+
   .heb-note {
     margin-top: -1.2rem;
     max-width: 440px;
@@ -537,8 +565,6 @@
     flex-direction: column;
     gap: 0.6rem;
   }
-  /* bouton « Reserver » aligne en bas de toutes les cartes */
-  .hotel-body .hotel-link { margin-top: auto; }
 
   /* PROGRAMME */
   .programme-days {
@@ -1256,7 +1282,12 @@
     .hero-names span { margin: 0 0.25em; }
 
     /* Participation au voyage : photo haute definition pour les grands ecrans */
-    .gift-note { background-image: url('images/polynesie-2400.jpg'); }
+    .gift-note {
+      background-image: url('images/polynesie-2400.jpg');
+      /* section plus haute sur PC pour profiter de la photo */
+      min-height: clamp(520px, 62vh, 680px);
+      justify-content: center;
+    }
 
     /* Decompte : plus resserre au centre */
     .countdown-wrap { max-width: 640px; margin: 0 auto; }
@@ -1582,10 +1613,17 @@
         <div class="hotel-body">
           <div class="hotel-stars" role="img" aria-label="3 étoiles"><span>★</span><span>★</span><span>★</span></div>
           <p class="hotel-name">Paredes Design Hotel</p>
-          <span class="hotel-distance">🚗 ~2 min de la Quinta</span>
+          <div class="hotel-distances">
+            <span class="hotel-distance">🚗 ~2 min de la Quinta</span>
+            <span class="hotel-distance hotel-distance-porto">🏙️ ~30 min de Porto</span>
+          </div>
           <p class="hotel-desc">Le plus proche : dans le même village de Mouriz, à 1 km du domaine. Hôtel moderne et simple, avec restaurant et bar, idéal pour rentrer facilement après la soirée.</p>
           <p class="hotel-price">À partir de ~70 € / nuit</p>
-          <a href="https://www.booking.com/hotel/pt/paredes-design.fr.html" target="_blank" rel="noopener" class="hotel-link">Réserver ↗</a>
+          <div class="hotel-actions">
+            <a href="https://www.booking.com/hotel/pt/paredes-design.fr.html" target="_blank" rel="noopener" class="hotel-link">Réserver ↗</a>
+            <!-- Itineraire Porto -> hotel -> Quinta : les deux distances d'un coup d'oeil -->
+            <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Porto%2C+Portugal&amp;waypoints=Paredes+Design+Hotel%2C+Mouriz%2C+Paredes&amp;destination=Rua+do+Terreiro+22%2C+4580+Mouriz%2C+Paredes%2C+Portugal&amp;travelmode=driving" target="_blank" rel="noopener" class="hotel-link hotel-route"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Itinéraire</a>
+          </div>
         </div>
       </div>
 
@@ -1597,10 +1635,17 @@
         <div class="hotel-body">
           <div class="hotel-stars" role="img" aria-label="4 étoiles"><span>★</span><span>★</span><span>★</span><span>★</span></div>
           <p class="hotel-name">Penafiel Park Hotel &amp; Spa</p>
-          <span class="hotel-distance">🚗 ~15 min de la Quinta</span>
+          <div class="hotel-distances">
+            <span class="hotel-distance">🚗 ~15 min de la Quinta</span>
+            <span class="hotel-distance hotel-distance-porto">🏙️ ~35 min de Porto</span>
+          </div>
           <p class="hotel-desc">Hôtel contemporain en bordure du parc de Penafiel, avec spa, piscines intérieure et extérieure et parking gratuit. Pratique pour les familles.</p>
           <p class="hotel-price">À partir de ~110 € / nuit</p>
-          <a href="https://www.penafielparkhotelspa.com/fr" target="_blank" rel="noopener" class="hotel-link">Réserver ↗</a>
+          <div class="hotel-actions">
+            <a href="https://www.penafielparkhotelspa.com/fr" target="_blank" rel="noopener" class="hotel-link">Réserver ↗</a>
+            <!-- Itineraire Porto -> hotel -> Quinta : les deux distances d'un coup d'oeil -->
+            <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Porto%2C+Portugal&amp;waypoints=Penafiel+Park+Hotel+%26+Spa%2C+Penafiel&amp;destination=Rua+do+Terreiro+22%2C+4580+Mouriz%2C+Paredes%2C+Portugal&amp;travelmode=driving" target="_blank" rel="noopener" class="hotel-link hotel-route"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Itinéraire</a>
+          </div>
         </div>
       </div>
 
@@ -1612,10 +1657,17 @@
         <div class="hotel-body">
           <div class="hotel-stars" role="img" aria-label="4 étoiles"><span>★</span><span>★</span><span>★</span><span>★</span></div>
           <p class="hotel-name">Quinta das Quintães</p>
-          <span class="hotel-distance">🚗 ~20 min de la Quinta</span>
+          <div class="hotel-distances">
+            <span class="hotel-distance">🚗 ~20 min de la Quinta</span>
+            <span class="hotel-distance hotel-distance-porto">🏙️ ~40 min de Porto</span>
+          </div>
           <p class="hotel-desc">Hôtel rural de charme au milieu des vignes, à Valpedre (Penafiel). Seulement 10 chambres, piscine et petit-déjeuner inclus : à réserver tôt !</p>
           <p class="hotel-price">À partir de ~120 € / nuit</p>
-          <a href="https://www.quintadasquintaes.com.pt/fr/Homepage.aspx" target="_blank" rel="noopener" class="hotel-link">Réserver ↗</a>
+          <div class="hotel-actions">
+            <a href="https://www.quintadasquintaes.com.pt/fr/Homepage.aspx" target="_blank" rel="noopener" class="hotel-link">Réserver ↗</a>
+            <!-- Itineraire Porto -> hotel -> Quinta : les deux distances d'un coup d'oeil -->
+            <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Porto%2C+Portugal&amp;waypoints=Hotel+Rural+Quinta+das+Quint%C3%A3es%2C+Valpedre%2C+Penafiel&amp;destination=Rua+do+Terreiro+22%2C+4580+Mouriz%2C+Paredes%2C+Portugal&amp;travelmode=driving" target="_blank" rel="noopener" class="hotel-link hotel-route"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Itinéraire</a>
+          </div>
         </div>
       </div>
 
@@ -1627,10 +1679,17 @@
         <div class="hotel-body">
           <div class="hotel-stars" role="img" aria-label="5 étoiles"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
           <p class="hotel-name">Casa da Calçada</p>
-          <span class="hotel-distance">🚗 ~30 min · Amarante</span>
+          <div class="hotel-distances">
+            <span class="hotel-distance">🚗 ~30 min de la Quinta</span>
+            <span class="hotel-distance hotel-distance-porto">🏙️ ~50 min de Porto</span>
+          </div>
           <p class="hotel-desc">Palais du XVIᵉ siècle (Relais &amp; Châteaux) au bord du fleuve Tâmega, dans la jolie ville d'Amarante. Restaurant gastronomique, spa et jardins : l'adresse d'exception.</p>
           <p class="hotel-price">À partir de ~250 € / nuit</p>
-          <a href="https://www.casadacalcada.com/fr" target="_blank" rel="noopener" class="hotel-link">Réserver ↗</a>
+          <div class="hotel-actions">
+            <a href="https://www.casadacalcada.com/fr" target="_blank" rel="noopener" class="hotel-link">Réserver ↗</a>
+            <!-- Itineraire Porto -> hotel -> Quinta : les deux distances d'un coup d'oeil -->
+            <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Porto%2C+Portugal&amp;waypoints=Casa+da+Cal%C3%A7ada%2C+Amarante&amp;destination=Rua+do+Terreiro+22%2C+4580+Mouriz%2C+Paredes%2C+Portugal&amp;travelmode=driving" target="_blank" rel="noopener" class="hotel-link hotel-route"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Itinéraire</a>
+          </div>
         </div>
       </div>
 
@@ -1642,10 +1701,17 @@
         <div class="hotel-body">
           <div class="hotel-stars" role="img" aria-label="5 étoiles"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
           <p class="hotel-name">Pestana Vintage Porto</p>
-          <span class="hotel-distance">🚗 ~40 min · Porto</span>
+          <div class="hotel-distances">
+            <span class="hotel-distance">🚗 ~40 min de la Quinta</span>
+            <span class="hotel-distance hotel-distance-porto">🏙️ Centre de Porto</span>
+          </div>
           <p class="hotel-desc">Sur les quais de la Ribeira, face au pont Dom-Luís. Pour profiter de Porto avant ou après le mariage, au cœur de la vieille ville.</p>
           <p class="hotel-price">À partir de ~150 € / nuit</p>
-          <a href="https://www.pestana.com/fr/hotel/pestana-porto" target="_blank" rel="noopener" class="hotel-link">Réserver ↗</a>
+          <div class="hotel-actions">
+            <a href="https://www.pestana.com/fr/hotel/pestana-porto" target="_blank" rel="noopener" class="hotel-link">Réserver ↗</a>
+            <!-- Itineraire Porto -> hotel -> Quinta : les deux distances d'un coup d'oeil -->
+            <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Porto%2C+Portugal&amp;waypoints=Pestana+Vintage+Porto%2C+Pra%C3%A7a+da+Ribeira%2C+Porto&amp;destination=Rua+do+Terreiro+22%2C+4580+Mouriz%2C+Paredes%2C+Portugal&amp;travelmode=driving" target="_blank" rel="noopener" class="hotel-link hotel-route"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Itinéraire</a>
+          </div>
         </div>
       </div>
 
@@ -1657,7 +1723,7 @@
   <button class="carousel-restart" id="hebRestart" aria-label="Revenir au premier hôtel"></button>
   </div>
   <div class="gallery-dots" id="hebDots"></div>
-  <p class="heb-note">Prix indicatifs pour une chambre double, à vérifier selon vos dates. En juillet, pensez à réserver tôt !</p>
+  <p class="heb-note">« Itinéraire » montre le trajet Porto → hôtel → Quinta. Prix indicatifs pour une chambre double, à vérifier selon vos dates. En juillet, pensez à réserver tôt !</p>
 </section>
 
 <!-- RSVP -->
