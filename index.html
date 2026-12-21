@@ -225,25 +225,60 @@
   <div class="dress-code-card">
     <div class="dress-badge">Dress code</div>
     <p class="dress-title">Chic, élégant &amp; coloré</p>
-    <p class="dress-info">Le thème de notre mariage, c'est la couleur ! Osez les teintes vives et joyeuses.</p>
-    <div class="dress-colors">
-      <span class="dress-swatch" style="background:#ecca6e" role="img" aria-label="Jaune" title="Jaune"></span>
-      <span class="dress-swatch" style="background:#e07a2f" role="img" aria-label="Orange" title="Orange"></span>
-      <span class="dress-swatch" style="background:#c0392b" role="img" aria-label="Rouge" title="Rouge"></span>
-      <span class="dress-swatch" style="background:#7e2d36" role="img" aria-label="Bordeaux" title="Bordeaux"></span>
-      <span class="dress-swatch" style="background:#4a7fd4" role="img" aria-label="Bleu" title="Bleu"></span>
-      <span class="dress-swatch" style="background:#ab80b6" role="img" aria-label="Violet" title="Violet"></span>
-      <span class="dress-swatch" style="background:#a67b5b" role="img" aria-label="Marron clair" title="Marron clair"></span>
+    <p class="dress-info">Le thème de notre mariage, c'est la couleur&nbsp;! Osez les teintes vives et joyeuses.</p>
+
+    <div class="dress-block">
+      <p class="dress-label">Notre palette</p>
+      <div class="dress-colors">
+        <span class="dress-swatch" style="background:#ecca6e" role="img" aria-label="Jaune" title="Jaune"></span>
+        <span class="dress-swatch" style="background:#e07a2f" role="img" aria-label="Orange" title="Orange"></span>
+        <span class="dress-swatch" style="background:#c0392b" role="img" aria-label="Rouge" title="Rouge"></span>
+        <span class="dress-swatch" style="background:#7e2d36" role="img" aria-label="Bordeaux" title="Bordeaux"></span>
+        <span class="dress-swatch" style="background:#4a7fd4" role="img" aria-label="Bleu" title="Bleu"></span>
+        <span class="dress-swatch" style="background:#ab80b6" role="img" aria-label="Violet" title="Violet"></span>
+        <span class="dress-swatch" style="background:#a67b5b" role="img" aria-label="Marron clair" title="Marron clair"></span>
+      </div>
     </div>
+
     <div class="dress-forbidden">
       <p class="dress-forbidden-title">✕ Couleurs interdites ✕</p>
+      <p class="dress-forbidden-sub">en couleur principale de la tenue</p>
       <div class="dress-avoid">
         <span class="dress-avoid-item"><span class="dress-avoid-dot" style="background:#ffffff"></span>Blanc</span>
         <span class="dress-avoid-item"><span class="dress-avoid-dot" style="background:#efe4cf"></span>Beige / crème</span>
         <span class="dress-avoid-item"><span class="dress-avoid-dot" style="background:#5f8a4e"></span>Vert</span>
         <span class="dress-avoid-item"><span class="dress-avoid-dot" style="background:#e8a3b5"></span>Rose</span>
-        <span class="dress-avoid-item"><span class="dress-avoid-dot" style="background:#1a1a1a"></span>Noir</span>
       </div>
+    </div>
+
+    <!-- Tenues depareillees : la regle porte sur la couleur dominante,
+         une piece blanche ou beige associee a une couleur vive est permise.
+         Pastilles : grand rond = couleur principale, petit rond = touche -->
+    <div class="dress-mix">
+      <p class="dress-mix-title">✓ Les tenues dépareillées sont permises</p>
+      <p class="dress-mix-text">La règle concerne la couleur qui domine votre tenue, pas chaque vêtement. Une pièce blanche ou beige associée à une couleur vive, c'est tout à fait permis&nbsp;!</p>
+      <ul class="dress-examples">
+        <li class="dress-ex is-ok">
+          <span class="dress-pair" aria-hidden="true"><span class="dress-pair-main" style="background:#4a7fd4"></span><span class="dress-pair-touch" style="background:#ffffff"></span></span>
+          <span class="dress-ex-text">Costume bleu, chemise blanche</span>
+          <span class="dress-ex-mark" aria-label="Permis">✓</span>
+        </li>
+        <li class="dress-ex is-ok">
+          <span class="dress-pair" aria-hidden="true"><span class="dress-pair-main" style="background:#c0392b"></span><span class="dress-pair-touch" style="background:#efe4cf"></span></span>
+          <span class="dress-ex-text">Veste rouge, pantalon beige</span>
+          <span class="dress-ex-mark" aria-label="Permis">✓</span>
+        </li>
+        <li class="dress-ex is-ok">
+          <span class="dress-pair" aria-hidden="true"><span class="dress-pair-main" style="background:#ab80b6"></span><span class="dress-pair-touch" style="background:#ffffff"></span></span>
+          <span class="dress-ex-text">Robe violette, accessoires blancs</span>
+          <span class="dress-ex-mark" aria-label="Permis">✓</span>
+        </li>
+        <li class="dress-ex is-no">
+          <span class="dress-pair" aria-hidden="true"><span class="dress-pair-main" style="background:#ffffff"></span><span class="dress-pair-touch" style="background:#efe4cf"></span></span>
+          <span class="dress-ex-text">Robe ou costume entièrement blanc, beige, vert ou rose</span>
+          <span class="dress-ex-mark" aria-label="Interdit">✕</span>
+        </li>
+      </ul>
     </div>
   </div>
 </section>

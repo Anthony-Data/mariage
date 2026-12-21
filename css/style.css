@@ -675,8 +675,9 @@ a.hotel-photo { display: block; cursor: pointer; }
   background: var(--cream);
   border: 1px solid rgba(122,140,110,0.2);
   border-radius: 24px;
-  padding: 2rem 1.5rem;
-  max-width: 400px;
+  box-shadow: 0 12px 40px rgba(58,46,36,0.06);
+  padding: 2.2rem 1.25rem 1.6rem;
+  max-width: 460px;
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -701,19 +702,28 @@ a.hotel-photo { display: block; cursor: pointer; }
   font-weight: 400;
   font-style: italic;
   color: var(--brown);
+  margin-top: -0.3rem;
 }
 
-.dress-info { font-size: 0.88rem; color: var(--muted); line-height: 1.75; }
+.dress-info { font-size: 0.88rem; color: var(--muted); line-height: 1.75; max-width: 34ch; }
+
+/* Petit titre des blocs (palette) */
+.dress-block { width: 100%; }
+.dress-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--sage-text);
+  margin-bottom: 0.8rem;
+}
 
 .dress-colors {
   display: flex;
+  flex-wrap: wrap;
   /* Taille adaptee a l'ecran pour garder les 7 couleurs sur une ligne */
   gap: clamp(6px, 2.2vw, 12px);
   justify-content: center;
-  margin-top: 0.5rem;
 }
-
-.dress-colors { flex-wrap: wrap; }
 
 .dress-swatch {
   width: clamp(28px, 8vw, 34px); height: clamp(28px, 8vw, 34px);
@@ -723,12 +733,33 @@ a.hotel-photo { display: block; cursor: pointer; }
   box-shadow: 0 2px 8px rgba(0,0,0,0.12);
 }
 
-/* Couleurs a eviter : pastilles barrees */
-/* 5 colonnes de meme largeur : espacement identique entre les pastilles */
+/* Couleurs interdites : pastilles barrees, encadre rouge bien visible */
+.dress-forbidden {
+  width: 100%;
+  background: rgba(179,38,30,0.06);
+  border: 1px solid rgba(179,38,30,0.35);
+  border-radius: 16px;
+  padding: 1.1rem 0.8rem 1.2rem;
+}
+.dress-forbidden-title {
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #b3261e;
+}
+.dress-forbidden-sub {
+  margin: 0.25rem 0 0.95rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--brown);
+}
+/* 4 colonnes de meme largeur : espacement identique entre les pastilles */
 .dress-avoid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  max-width: 380px;
+  grid-template-columns: repeat(4, 1fr);
+  max-width: 320px;
   margin: 0 auto;
   gap: 6px;
 }
@@ -760,21 +791,83 @@ a.hotel-photo { display: block; cursor: pointer; }
   transform: rotate(45deg);
 }
 
-/* Encadre des couleurs interdites, bien visible */
-.dress-forbidden {
+/* Tenues depareillees : encadre vert sauge, exemples avec pastilles doubles */
+.dress-mix {
   width: 100%;
-  background: rgba(179,38,30,0.06);
-  border: 1px solid rgba(179,38,30,0.35);
+  background: rgba(122,140,110,0.1);
+  border: 1px solid rgba(122,140,110,0.4);
   border-radius: 16px;
-  padding: 1.1rem 0.8rem 1.2rem;
+  padding: 1.15rem 0.9rem 1rem;
 }
-.dress-forbidden-title {
+.dress-mix-title {
   font-size: 0.72rem;
   font-weight: 400;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #b3261e;
-  margin-bottom: 0.9rem;
+  color: var(--sage-text);
+}
+.dress-mix-text {
+  margin: 0.55rem auto 1rem;
+  max-width: 36ch;
+  font-size: 0.85rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.dress-examples {
+  list-style: none;
+  display: grid;
+  gap: 0.5rem;
+  text-align: left;
+}
+.dress-ex {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.6rem 0.85rem 0.6rem 0.7rem;
+  background: #fff;
+  border: 1px solid rgba(122,140,110,0.22);
+  border-radius: 12px;
+}
+.dress-ex-text { flex: 1; font-size: 0.84rem; line-height: 1.4; color: var(--text); }
+.dress-ex-mark {
+  flex: none;
+  width: 24px; height: 24px;
+  display: grid;
+  place-content: center;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #fff;
+  background: var(--sage);
+}
+.dress-ex.is-no { background: rgba(179,38,30,0.05); border-color: rgba(179,38,30,0.25); }
+.dress-ex.is-no .dress-ex-mark { background: #b3261e; }
+/* Pastille double : grand rond = couleur principale, petit rond = touche */
+.dress-pair { position: relative; flex: none; width: 40px; height: 34px; }
+.dress-pair-main, .dress-pair-touch {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 5px rgba(0,0,0,0.16);
+}
+.dress-pair-main { left: 0; top: 0; width: 32px; height: 32px; }
+.dress-pair-touch { right: 0; bottom: 0; width: 18px; height: 18px; border-color: rgba(90,69,52,0.25); border-width: 1px; }
+
+/* Petits telephones : un peu plus de place pour garder la palette sur une ligne */
+@media (max-width: 379px) {
+  .dress-code-card { padding: 2rem 0.9rem 1.3rem; }
+  .dress-colors { gap: 5px; }
+  .dress-swatch { width: 26px; height: 26px; }
+  .dress-mix { padding: 1rem 0.65rem 0.8rem; }
+  .dress-mix-title { letter-spacing: 0.14em; }
+  .dress-ex { gap: 0.65rem; padding: 0.55rem 0.65rem 0.55rem 0.55rem; }
+}
+
+@media (min-width: 700px) {
+  .dress-code-card { max-width: 620px; padding: 2.6rem 2.4rem 2.2rem; }
+  .dress-mix-text { max-width: 48ch; }
+  .dress-examples { grid-template-columns: 1fr 1fr; }
+  .dress-mix { padding: 1.3rem 1.2rem 1.2rem; }
 }
 
 /* Participation au voyage de noces (mention discrete) */
