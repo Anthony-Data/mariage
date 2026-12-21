@@ -61,8 +61,8 @@
       <li><a href="#tenue">Tenue</a></li>
     </ul>
     <ul class="topbar-links topbar-right">
-      <li><a href="#hebergement">Hôtels</a></li>
       <li><a href="#cadeau">Voyage</a></li>
+      <li><a href="#hebergement">Hôtels</a></li>
       <li><a href="#faq">FAQ</a></li>
       <li><a href="#rsvp" class="topbar-rsvp">Répondre</a></li>
     </ul>
@@ -248,6 +248,106 @@
   </div>
 </section>
 
+<!-- RSVP -->
+<section class="rsvp-section" id="rsvp">
+  <div class="rsvp-inner">
+    <p class="rsvp-eyebrow">Répondez à notre invitation</p>
+    <h2 class="rsvp-title">Serez-vous des nôtres ?</h2>
+    <p class="rsvp-sub">Merci de confirmer votre présence avant le <strong>1er mai 2027</strong> en remplissant le formulaire ci-dessous.</p>
+  </div>
+  <!-- Formulaire aux couleurs du site : les reponses sont envoyees au
+       formulaire Google, donc arrivent dans la feuille Google des reponses -->
+  <form class="rsvp-form" id="rsvpForm" action="https://docs.google.com/forms/d/e/1FAIpQLScy4kZiEVwSzxWcwiVhOwIv8KgcDMKoxDZKW4Gft0O1YKWInw/formResponse" method="post" novalidate>
+    <div class="rsvp-field">
+      <label class="rsvp-label" for="rsvpName">Votre nom et prénom</label>
+      <input class="rsvp-input" id="rsvpName" type="text" autocomplete="name" placeholder="ex. Marie et Paul Dupont" aria-describedby="rsvpNameHint">
+      <p class="rsvp-hint" id="rsvpNameHint">Vous venez à plusieurs&nbsp;? Indiquez tous les prénoms.</p>
+    </div>
+
+    <fieldset class="rsvp-field" id="rsvpPresence">
+      <legend class="rsvp-label">Serez-vous présent(e) à notre mariage, le&nbsp;5&nbsp;juillet&nbsp;?</legend>
+      <div class="rsvp-choices">
+        <label class="rsvp-choice">
+          <input type="radio" name="presence" value="Oui, avec joie ! 🥂">
+          <span><b>Oui, avec joie&nbsp;!</b> 🥂</span>
+        </label>
+        <label class="rsvp-choice">
+          <input type="radio" name="presence" value="Non, malheureusement je ne pourrai pas venir">
+          <span><b>Non</b>, malheureusement je ne pourrai pas venir</span>
+        </label>
+      </div>
+    </fieldset>
+
+    <!-- Questions masquees seulement si l'invite repond « Non » au mariage -->
+    <div class="rsvp-more" id="rsvpMore">
+      <fieldset class="rsvp-field" id="rsvpBrunch">
+        <legend class="rsvp-label">Serez-vous des nôtres au brunch du lendemain, le&nbsp;6&nbsp;juillet&nbsp;?</legend>
+        <div class="rsvp-choices">
+          <label class="rsvp-choice">
+            <input type="radio" name="brunch" value="Oui !">
+            <span><b>Oui</b>, avec plaisir ☕</span>
+          </label>
+          <label class="rsvp-choice">
+            <input type="radio" name="brunch" value="Non, je ne pourrai pas">
+            <span><b>Non</b>, je ne pourrai pas</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="rsvp-field">
+        <legend class="rsvp-label">Régime alimentaire, allergies ou restrictions <span class="rsvp-optional">(facultatif)</span></legend>
+        <div class="rsvp-chips" id="rsvpDiet">
+          <label class="rsvp-chip"><input type="checkbox" value="Végétarien"><span>Végétarien</span></label>
+          <label class="rsvp-chip"><input type="checkbox" value="Végan"><span>Végan</span></label>
+          <label class="rsvp-chip"><input type="checkbox" value="Sans gluten"><span>Sans gluten</span></label>
+          <label class="rsvp-chip"><input type="checkbox" value="Sans lactose"><span>Sans lactose</span></label>
+          <label class="rsvp-chip"><input type="checkbox" value="Sans porc"><span>Sans porc</span></label>
+          <label class="rsvp-chip"><input type="checkbox" value="Sans alcool"><span>Sans alcool</span></label>
+        </div>
+        <textarea class="rsvp-input rsvp-textarea" id="rsvpDietText" rows="3" aria-label="Précisions sur le régime alimentaire ou les allergies" placeholder="Allergies, intolérances, autres précisions… (ex. allergie aux fruits à coque pour Paul)"></textarea>
+      </fieldset>
+    </div>
+
+    <p class="rsvp-error" id="rsvpError" role="alert"></p>
+    <button type="submit" class="rsvp-submit" id="rsvpSubmit">Envoyer ma réponse</button>
+  </form>
+
+  <div class="rsvp-thanks" id="rsvpThanks" hidden tabindex="-1">
+    <p class="rsvp-thanks-title">Merci&nbsp;!</p>
+    <p class="rsvp-thanks-text" id="rsvpThanksText"></p>
+    <button type="button" class="rsvp-again" id="rsvpAgain">Envoyer une autre réponse</button>
+  </div>
+
+  <a href="https://docs.google.com/forms/d/e/1FAIpQLScy4kZiEVwSzxWcwiVhOwIv8KgcDMKoxDZKW4Gft0O1YKWInw/viewform" target="_blank" rel="noopener" class="rsvp-alt">Un souci avec le formulaire&nbsp;? Répondez ici ↗</a>
+</section>
+
+<!-- PARTICIPATION AU VOYAGE DE NOCES (mention discrete, a titre informatif) -->
+<section class="section gift-note" id="cadeau">
+  <p class="section-tag">Pour ceux qui le souhaitent</p>
+  <h2 class="section-title">Participation à notre voyage</h2>
+  <p class="gift-text">Pour tous ceux qui nous l'ont demandé, une urne sera présente sur place, et il est aussi possible de participer par virement.</p>
+  <button class="gift-btn" id="ribOpen">Voir notre RIB</button>
+</section>
+
+<!-- Fenetre du RIB (IBAN a copier).
+     L'IBAN n'est pas ecrit dans la page : il est charge depuis data/rib.json
+     seulement quand un invite ouvre la fenetre -->
+<div id="ribModal" role="dialog" aria-modal="true" aria-labelledby="ribModalTitle">
+  <div class="modal-card">
+    <button class="modal-close" id="ribModalClose" aria-label="Fermer">×</button>
+    <p class="modal-title" id="ribModalTitle">Notre RIB</p>
+    <div class="pay-group">
+      <div class="pay-row">
+        <span class="pay-avatar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg>
+        </span>
+        <div class="pay-info"><small>IBAN</small><span id="ibanValue" aria-live="polite">Chargement…</span></div>
+        <button class="copy-btn" id="ibanCopy" disabled></button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- HÉBERGEMENTS -->
 <section class="section" id="hebergement">
   <p class="section-tag">Pour se reposer</p>
@@ -377,106 +477,6 @@
   <div class="gallery-dots" id="hebDots"></div>
   <p class="heb-note">Touchez un temps de trajet pour voir l'itinéraire. Prix indicatifs pour une chambre double, à vérifier selon vos dates. En juillet, pensez à réserver tôt !</p>
 </section>
-
-<!-- RSVP -->
-<section class="rsvp-section" id="rsvp">
-  <div class="rsvp-inner">
-    <p class="rsvp-eyebrow">Répondez à notre invitation</p>
-    <h2 class="rsvp-title">Serez-vous des nôtres ?</h2>
-    <p class="rsvp-sub">Merci de confirmer votre présence avant le <strong>1er mai 2027</strong> en remplissant le formulaire ci-dessous.</p>
-  </div>
-  <!-- Formulaire aux couleurs du site : les reponses sont envoyees au
-       formulaire Google, donc arrivent dans la feuille Google des reponses -->
-  <form class="rsvp-form" id="rsvpForm" action="https://docs.google.com/forms/d/e/1FAIpQLScy4kZiEVwSzxWcwiVhOwIv8KgcDMKoxDZKW4Gft0O1YKWInw/formResponse" method="post" novalidate>
-    <div class="rsvp-field">
-      <label class="rsvp-label" for="rsvpName">Votre nom et prénom</label>
-      <input class="rsvp-input" id="rsvpName" type="text" autocomplete="name" placeholder="ex. Marie et Paul Dupont" aria-describedby="rsvpNameHint">
-      <p class="rsvp-hint" id="rsvpNameHint">Vous venez à plusieurs&nbsp;? Indiquez tous les prénoms.</p>
-    </div>
-
-    <fieldset class="rsvp-field" id="rsvpPresence">
-      <legend class="rsvp-label">Serez-vous présent(e) à notre mariage, le&nbsp;5&nbsp;juillet&nbsp;?</legend>
-      <div class="rsvp-choices">
-        <label class="rsvp-choice">
-          <input type="radio" name="presence" value="Oui, avec joie ! 🥂">
-          <span><b>Oui, avec joie&nbsp;!</b> 🥂</span>
-        </label>
-        <label class="rsvp-choice">
-          <input type="radio" name="presence" value="Non, malheureusement je ne pourrai pas venir">
-          <span><b>Non</b>, malheureusement je ne pourrai pas venir</span>
-        </label>
-      </div>
-    </fieldset>
-
-    <!-- Questions masquees seulement si l'invite repond « Non » au mariage -->
-    <div class="rsvp-more" id="rsvpMore">
-      <fieldset class="rsvp-field" id="rsvpBrunch">
-        <legend class="rsvp-label">Serez-vous des nôtres au brunch du lendemain, le&nbsp;6&nbsp;juillet&nbsp;?</legend>
-        <div class="rsvp-choices">
-          <label class="rsvp-choice">
-            <input type="radio" name="brunch" value="Oui !">
-            <span><b>Oui</b>, avec plaisir ☕</span>
-          </label>
-          <label class="rsvp-choice">
-            <input type="radio" name="brunch" value="Non, je ne pourrai pas">
-            <span><b>Non</b>, je ne pourrai pas</span>
-          </label>
-        </div>
-      </fieldset>
-
-      <fieldset class="rsvp-field">
-        <legend class="rsvp-label">Régime alimentaire, allergies ou restrictions <span class="rsvp-optional">(facultatif)</span></legend>
-        <div class="rsvp-chips" id="rsvpDiet">
-          <label class="rsvp-chip"><input type="checkbox" value="Végétarien"><span>Végétarien</span></label>
-          <label class="rsvp-chip"><input type="checkbox" value="Végan"><span>Végan</span></label>
-          <label class="rsvp-chip"><input type="checkbox" value="Sans gluten"><span>Sans gluten</span></label>
-          <label class="rsvp-chip"><input type="checkbox" value="Sans lactose"><span>Sans lactose</span></label>
-          <label class="rsvp-chip"><input type="checkbox" value="Sans porc"><span>Sans porc</span></label>
-          <label class="rsvp-chip"><input type="checkbox" value="Sans alcool"><span>Sans alcool</span></label>
-        </div>
-        <textarea class="rsvp-input rsvp-textarea" id="rsvpDietText" rows="3" aria-label="Précisions sur le régime alimentaire ou les allergies" placeholder="Allergies, intolérances, autres précisions… (ex. allergie aux fruits à coque pour Paul)"></textarea>
-      </fieldset>
-    </div>
-
-    <p class="rsvp-error" id="rsvpError" role="alert"></p>
-    <button type="submit" class="rsvp-submit" id="rsvpSubmit">Envoyer ma réponse</button>
-  </form>
-
-  <div class="rsvp-thanks" id="rsvpThanks" hidden tabindex="-1">
-    <p class="rsvp-thanks-title">Merci&nbsp;!</p>
-    <p class="rsvp-thanks-text" id="rsvpThanksText"></p>
-    <button type="button" class="rsvp-again" id="rsvpAgain">Envoyer une autre réponse</button>
-  </div>
-
-  <a href="https://docs.google.com/forms/d/e/1FAIpQLScy4kZiEVwSzxWcwiVhOwIv8KgcDMKoxDZKW4Gft0O1YKWInw/viewform" target="_blank" rel="noopener" class="rsvp-alt">Un souci avec le formulaire&nbsp;? Répondez ici ↗</a>
-</section>
-
-<!-- PARTICIPATION AU VOYAGE DE NOCES (mention discrete, a titre informatif) -->
-<section class="section gift-note" id="cadeau">
-  <p class="section-tag">Pour ceux qui le souhaitent</p>
-  <h2 class="section-title">Participation à notre voyage</h2>
-  <p class="gift-text">Pour tous ceux qui nous l'ont demandé, une urne sera présente sur place, et il est aussi possible de participer par virement.</p>
-  <button class="gift-btn" id="ribOpen">Voir notre RIB</button>
-</section>
-
-<!-- Fenetre du RIB (IBAN a copier).
-     L'IBAN n'est pas ecrit dans la page : il est charge depuis data/rib.json
-     seulement quand un invite ouvre la fenetre -->
-<div id="ribModal" role="dialog" aria-modal="true" aria-labelledby="ribModalTitle">
-  <div class="modal-card">
-    <button class="modal-close" id="ribModalClose" aria-label="Fermer">×</button>
-    <p class="modal-title" id="ribModalTitle">Notre RIB</p>
-    <div class="pay-group">
-      <div class="pay-row">
-        <span class="pay-avatar">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg>
-        </span>
-        <div class="pay-info"><small>IBAN</small><span id="ibanValue" aria-live="polite">Chargement…</span></div>
-        <button class="copy-btn" id="ibanCopy" disabled></button>
-      </div>
-    </div>
-  </div>
-</div>
 
 <!-- FAQ : ACCES & TRANSPORTS -->
 <section class="section section-alt" id="faq">
