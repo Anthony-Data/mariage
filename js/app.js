@@ -761,39 +761,22 @@ document.querySelectorAll('.contact-card[data-wa]').forEach(function(card) {
   var portant = document.getElementById('portant');
   var nom = document.getElementById('teinteNom');
   var teintes = [].slice.call(section.querySelectorAll('.teinte'));
-  var defile = null, io = null;
-  function choisir(btn, balancer) {
+  function choisir(btn) {
     teintes.forEach(function(t) { t.setAttribute('aria-pressed', String(t === btn)); });
     section.style.setProperty('--teinte', btn.style.getPropertyValue('--c').trim());
     nom.textContent = btn.getAttribute('data-nom');
-    if (!balancer) return;
     portant.classList.remove('balance');
     void portant.offsetWidth;
     portant.classList.add('balance');
   }
-  function arreter() { clearInterval(defile); defile = null; nom.setAttribute('aria-live', 'polite'); }
-  teintes.forEach(function(t) { t.addEventListener('click', function() { if (io) io.disconnect(); arreter(); choisir(t, true); }); });
-
-  // A l'arrivee, les couleurs defilent une seule fois pour montrer le principe
-  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  io = new IntersectionObserver(function(entries) {
-    if (!entries[0].isIntersecting) return;
-    io.disconnect();
-    nom.setAttribute('aria-live', 'off');
-    var i = 0;
-    defile = setInterval(function() {
-      choisir(teintes[i], i === 0);
-      if (++i === teintes.length) arreter();
-    }, 850);
-  }, { threshold: 0.6 });
-  io.observe(portant);
+  teintes.forEach(function(t) { t.addEventListener('click', function() { choisir(t); }); });
 })();
 
-// ===== PETALES aux couleurs du dress code (confirmation de presence) =====
+// ===== PETALES aux couleurs du site (confirmation de presence) =====
 function lancerPetales(nombre) {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var toile = document.createElement('canvas'), ctx = toile.getContext('2d');
-  var couleurs = ['#ecca6e', '#e07a2f', '#c0392b', '#7e2d36', '#4a7fd4', '#ab80b6', '#f3cfae'];
+  var couleurs = ['#b8785a', '#d9a27e', '#f0cba0', '#8f563d', '#fdeccd'];
   var L = window.innerWidth, H = window.innerHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
   toile.className = 'petales';
   toile.width = L * dpr; toile.height = H * dpr;

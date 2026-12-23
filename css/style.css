@@ -294,9 +294,9 @@ body {
   overflow: hidden;
   height: 725px;
   color: #fff;
-  background: linear-gradient(180deg, #7d5a93 0%, #b0688f 20%, #d9685a 40%, #e98a3c 58%, #f3c565 76%);
+  background: linear-gradient(180deg, #f5f0e8 0%, #f4dfc4 34%, #ecbf95 62%, #dd9d72 78%);
 }
-.aube .section-title { position: relative; z-index: 3; margin-top: 5.2rem; padding: 0 1rem; color: #fff; }
+.aube .section-title { position: relative; z-index: 3; margin-top: 5.2rem; padding: 0 1rem; }
 .aube-lever {
   position: absolute;
   inset: 0;
@@ -317,10 +317,10 @@ body {
   flex-direction: column;
   align-items: center;
   padding-top: 42px;
-  color: #7e2d36;
-  background: radial-gradient(circle at 50% 38%, #fff3cf 0%, #fbdc8b 46%, #f5bd55 100%);
+  color: var(--brown);
+  background: radial-gradient(circle at 50% 38%, #fffaf0 0%, #fdeccd 50%, #f8d9ab 100%);
 }
-.aube-halo { border: 1.5px solid rgba(255,236,190,0.75); opacity: 0; }
+.aube-halo { border: 1.5px solid rgba(255,250,240,0.9); opacity: 0; }
 .aube.en-vue .aube-halo { animation: halo 6s linear infinite; }
 .aube.en-vue .aube-halo:nth-child(2) { animation-delay: -2s; }
 .aube.en-vue .aube-halo:nth-child(3) { animation-delay: -4s; }
@@ -387,24 +387,24 @@ body {
   text-decoration: none;
   transition: background 0.2s, color 0.2s;
 }
-.agenda-btn:hover { background: #fff; color: #642734; }
+.agenda-btn:hover { background: #fff; color: #5a3527; }
 .agenda-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
 /* LIEU : grande photo d'ouverture, puis textes et photos en composition decalee */
 .lieu { background: var(--cream); }
-.lieu-ouverture { position: relative; height: min(86vh, 660px); overflow: hidden; background: #26331f; }
+.lieu-ouverture { position: relative; height: min(86vh, 660px); overflow: hidden; background: #3a2e24; }
 .lieu-ouverture img {
   position: absolute;
   inset: 0;
   width: 100%; height: 100%;
   object-fit: cover;
-  object-position: 41% 50%;
+  object-position: 50% 50%;
 }
 .lieu-ouverture::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(20,28,16,0.72) 0%, rgba(20,28,16,0.42) 34%, rgba(20,28,16,0) 56%);
+  background: linear-gradient(180deg, rgba(40,28,20,0.72) 0%, rgba(40,28,20,0.42) 34%, rgba(40,28,20,0) 56%);
 }
 .lieu-ouverture .section-title {
   position: absolute;
@@ -449,7 +449,7 @@ body {
 .rideau.est-ouvert { clip-path: inset(0 0 0 0 round 6px); transition: clip-path 1.2s cubic-bezier(0.16, 1, 0.3, 1); }
 @media (min-width: 768px) {
   .lieu-ouverture { height: min(92vh, 860px); }
-  .lieu-ouverture img { object-position: 50% 62%; }
+  .lieu-ouverture img { object-position: 50% 58%; }
   .lieu-ouverture .section-title { top: 7.4rem; }
   .lieu-corps { grid-template-columns: repeat(12, 1fr); gap: 18px; padding: 5.5rem 2rem 6.5rem; align-items: start; }
   .lieu-texte { grid-column: 1 / 6; align-self: center; padding: 0 1.5rem 0 0; }
@@ -503,8 +503,8 @@ body {
   align-items: center;
   gap: 5px;
   font-size: 0.78rem;
-  color: var(--sage-text);
-  background: var(--sage-pale);
+  color: var(--brown);
+  background: rgba(90,69,52,0.07);
   padding: 3px 10px;
   border-radius: 100px;
   width: fit-content;
@@ -539,7 +539,7 @@ body {
 }
 a.hotel-distance {
   text-decoration: none;
-  border: 1px solid rgba(91,107,80,0.35);
+  border: 1px solid rgba(90,69,52,0.25);
   padding: 4px 9px 4px 10px;
   cursor: pointer;
   transition: background 0.2s, border-color 0.2s;
@@ -551,7 +551,7 @@ a.hotel-distance::after {
   line-height: 0.7;
   margin-left: 2px;
 }
-a.hotel-distance:hover { color: #3f4d36; background: #dbe3d3; border-color: rgba(91,107,80,0.6); }
+a.hotel-distance:hover { background: rgba(90,69,52,0.14); border-color: rgba(90,69,52,0.5); }
 .hotel-distance-porto { color: var(--brown); background: rgba(90,69,52,0.07); }
 a.hotel-distance.hotel-distance-porto { border-color: rgba(90,69,52,0.25); }
 a.hotel-distance.hotel-distance-porto:hover { background: rgba(90,69,52,0.14); border-color: rgba(90,69,52,0.5); }
@@ -629,16 +629,18 @@ a.hotel-photo { display: block; cursor: pointer; }
 }
 
 /* PROGRAMME : le ciel reste a l'ecran et change avec l'heure de l'etape lue.
-   Toutes les teintes de ciel gardent le texte blanc lisible (4,5:1 au moins) */
-.journee { position: relative; color: #fff; background: #245a9e; }
+   Une seule famille de teintes, du creme au brun : seule la lumiere baisse.
+   Le texte passe du brun au blanc quand la nuit tombe */
+.journee { position: relative; color: var(--text); background: var(--cream); transition: color 0.9s ease; }
+.journee[data-ciel="soir"], .journee[data-ciel="nuit"] { color: #fff; }
 .ciel { position: absolute; inset: 0; }
 .ciel-ecran { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; }
 .ciel-fond { position: absolute; inset: 0; opacity: 0; transition: opacity 1.1s ease; }
-.ciel-jour  { opacity: 1; background: linear-gradient(180deg, #1f5497, #3a76bd); }
-.ciel-dore  { background: linear-gradient(180deg, #74427f 0%, #a8444f 48%, #b9531f 100%); }
-.ciel-soir  { background: linear-gradient(180deg, #33295f 0%, #6b3162 55%, #9a3f4c 100%); }
-.ciel-nuit  { background: linear-gradient(180deg, #0f1533 0%, #232659 70%, #3b2f63 100%); }
-.ciel-matin { background: linear-gradient(180deg, #2b6a9c 0%, #7c5a80 58%, #b04f52 100%); }
+.ciel-jour  { opacity: 1; background: linear-gradient(180deg, #f5f0e8 0%, #f8ead4 100%); }
+.ciel-dore  { background: linear-gradient(180deg, #f6e3c8 0%, #f0cba0 55%, #e8b385 100%); }
+.ciel-soir  { background: linear-gradient(180deg, #6b3f2e 0%, #8a4d37 60%, #9c5b41 100%); }
+.ciel-nuit  { background: linear-gradient(180deg, #211611 0%, #33221a 65%, #4a2f23 100%); }
+.ciel-matin { background: linear-gradient(180deg, #f8ead4 0%, #f5f0e8 100%); }
 .journee[data-ciel="dore"]  .ciel-dore,
 .journee[data-ciel="soir"]  .ciel-soir,
 .journee[data-ciel="nuit"]  .ciel-nuit,
@@ -673,7 +675,7 @@ a.hotel-photo { display: block; cursor: pointer; }
 .ciel-collines { position: absolute; left: 0; bottom: 0; width: 100%; height: 200px; }
 
 .journee-corps { position: relative; max-width: 860px; margin: 0 auto; padding: 5.5rem 1.2rem 6rem; }
-.journee .section-title { color: #fff; }
+.journee .section-title { color: inherit; }
 .programme-note { max-width: 40ch; margin: 1.2rem auto 0; text-align: center; font-size: 1rem; line-height: 1.6; }
 
 .fil { position: relative; margin-top: 3rem; padding-left: 58px; }
@@ -683,7 +685,8 @@ a.hotel-photo { display: block; cursor: pointer; }
   position: absolute;
   left: 19.5px; top: 0; bottom: 0;
   width: 1px;
-  background: rgba(255,255,255,0.45);
+  background: currentColor;
+  opacity: 0.4;
 }
 /* l'astre descend le long de la ligne : soleil, puis lune */
 .astre {
@@ -692,13 +695,13 @@ a.hotel-photo { display: block; cursor: pointer; }
   display: block;
   width: 40px; height: 40px;
   border-radius: 50%;
-  background: #ffe08a;
-  box-shadow: inset 0 0 0 0 #e8ebff;
+  background: #e6ab62;
+  box-shadow: inset 0 0 0 0 #f8ead4;
   transition: background 1.1s, box-shadow 1.1s;
 }
-.journee[data-ciel="dore"] .astre { background: #ffc24d; }
-.journee[data-ciel="soir"] .astre { background: #ff9a5c; }
-.journee[data-ciel="nuit"] .astre { background: #2a2c62; box-shadow: inset 11px -5px 0 0 #eef0ff; }
+.journee[data-ciel="dore"] .astre { background: #b8603a; }
+.journee[data-ciel="soir"] .astre { background: #f0b985; }
+.journee[data-ciel="nuit"] .astre { background: #3a271d; box-shadow: inset 11px -5px 0 0 #f8ead4; }
 .fil-jour { font: italic 400 1.7rem/1.1 'Cormorant Garamond', serif; padding: 0.6rem 0 1.6rem; }
 .etape { padding-bottom: 5.6rem; }
 .etape + .fil-jour { padding-top: 1rem; }
@@ -721,7 +724,7 @@ a.hotel-photo { display: block; cursor: pointer; }
   .fil-ligne { left: 50%; width: 56px; margin-left: -28px; }
   .fil-ligne::before { left: 27.5px; }
   .astre { width: 56px; height: 56px; }
-  .journee[data-ciel="nuit"] .astre { box-shadow: inset 15px -7px 0 0 #eef0ff; }
+  .journee[data-ciel="nuit"] .astre { box-shadow: inset 15px -7px 0 0 #f8ead4; }
   .fil-jour { font-size: 2.1rem; width: calc(50% - 60px); text-align: right; }
   .etape { display: grid; grid-template-columns: 1fr 1fr; gap: 120px; align-items: start; padding-bottom: 8rem; }
   .etape-heure { font-size: 5.6rem; text-align: right; transform-origin: 100% 50%; }
@@ -730,7 +733,7 @@ a.hotel-photo { display: block; cursor: pointer; }
   .etape-texte p { font-size: 1.08rem; }
 }
 
-/* CODE VESTIMENTAIRE : --teinte = couleur choisie, elle habille les vetements et le fond */
+/* CODE VESTIMENTAIRE : --teinte = couleur choisie, elle habille les vetements */
 .tenue {
   display: flex;
   flex-direction: column;
@@ -738,8 +741,6 @@ a.hotel-photo { display: block; cursor: pointer; }
   padding: 5.5rem 1rem 5rem;
   text-align: center;
   background: #fff;
-  background: color-mix(in srgb, var(--teinte) 16%, #fff);
-  transition: background-color 0.7s;
 }
 .tenue-accroche { margin-top: 0.7rem; font: italic 400 1.7rem/1.15 'Cormorant Garamond', serif; color: var(--brown); }
 .tenue-intro { margin-top: 0.9rem; max-width: 40ch; font-size: 1rem; line-height: 1.65; color: var(--text); }
@@ -786,11 +787,11 @@ a.hotel-photo { display: block; cursor: pointer; }
 /* Couleurs interdites : pastilles barrees, encadre rouge bien visible */
 .dress-forbidden {
   padding: 1.5rem 0.9rem 1.5rem;
-  background: #fff;
-  border: 1.5px solid #b3261e;
+  background: var(--cream);
+  border: 0;
   border-radius: 16px;
 }
-.dress-forbidden-title { font: 500 1.6rem/1.15 'Cormorant Garamond', serif; color: #b3261e; }
+.dress-forbidden-title { font: 500 1.6rem/1.15 'Cormorant Garamond', serif; color: var(--brown); }
 .dress-forbidden-sub { margin: 0.2rem 0 1.2rem; font-size: 0.95rem; color: var(--text); }
 /* 4 colonnes de meme largeur : espacement identique entre les pastilles */
 .dress-avoid {
@@ -853,7 +854,7 @@ a.hotel-photo { display: block; cursor: pointer; }
   position: absolute;
   border-radius: 50%;
   border: 2px solid #fff;
-  box-shadow: 0 1px 5px rgba(0,0,0,0.16);
+  box-shadow: 0 0 0 1px rgba(90,69,52,0.22), 0 1px 5px rgba(0,0,0,0.12);
 }
 .dress-pair-main { left: 0; top: 0; width: 32px; height: 32px; }
 .dress-pair-touch { right: 0; bottom: 0; width: 18px; height: 18px; border-color: rgba(90,69,52,0.25); border-width: 1px; }
@@ -1016,9 +1017,8 @@ a.hotel-photo { display: block; cursor: pointer; }
 .copy-btn:disabled { opacity: 0.4; cursor: default; }
 
 /* FAQ : questions qui s'ouvrent au toucher */
-#faq { background: #f4dd9f; }
-.faq-list { width: 100%; max-width: 640px; border-bottom: 1px solid rgba(90,69,52,0.35); }
-.faq-item { border-top: 1px solid rgba(90,69,52,0.35); }
+.faq-list { width: 100%; max-width: 640px; border-bottom: 1px solid rgba(90,69,52,0.22); }
+.faq-item { border-top: 1px solid rgba(90,69,52,0.22); }
 .faq-item summary {
   text-wrap: pretty;
   list-style: none;
@@ -1053,11 +1053,11 @@ a.hotel-photo { display: block; cursor: pointer; }
 }
 .faq-answer p + p { margin-top: 0.6rem; }
 .faq-answer strong { color: var(--text); font-weight: 400; }
-.faq-answer a { color: #7e2d36; }
+.faq-answer a { color: var(--terracotta-text); }
 
 /* RSVP */
 .rsvp-section {
-  background: #7e2d36;   /* bordeaux de la palette : la carte blanche ressort */
+  background: var(--cream);   /* beige : la carte blanche ressort */
   padding: 5rem 1.5rem;
   display: flex;
   flex-direction: column;
@@ -1081,11 +1081,11 @@ a.hotel-photo { display: block; cursor: pointer; }
   font-style: italic;
   letter-spacing: -0.015em;
   line-height: 1.04;
-  color: #fff;
+  color: var(--brown);
   text-wrap: balance;
 }
-.rsvp-sub { max-width: 40ch; font-size: 1rem; line-height: 1.65; color: #fbeae6; }
-.rsvp-sub strong { font-weight: 500; color: #fff; }
+.rsvp-sub { max-width: 40ch; font-size: 1rem; line-height: 1.65; color: var(--muted); }
+.rsvp-sub strong { font-weight: 500; color: var(--text); }
 
 /* Formulaire de reponse aux couleurs du site */
 .rsvp-form, .rsvp-thanks {
@@ -1234,7 +1234,7 @@ a.hotel-photo { display: block; cursor: pointer; }
 
 .rsvp-alt {
   font-size: 0.92rem;
-  color: #fbeae6;
+  color: var(--terracotta-text);
   text-align: center;
 }
 
@@ -1302,7 +1302,7 @@ a.hotel-photo { display: block; cursor: pointer; }
 .gallery-dot {
   width: 6px; height: 6px;
   border-radius: 50%;
-  background: var(--sage-light);
+  background: #d8c6b2;
   transition: background 0.3s, transform 0.3s;
   cursor: pointer;
 }
