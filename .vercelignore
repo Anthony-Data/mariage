@@ -1,3 +1,7 @@
 # Photos originales en pleine resolution : gardees dans le depot,
 # mais pas mises en ligne (le site utilise les versions allegees de images/)
 images/originaux/
+
+# Outils de travail (assistant, skills de design) : dans le depot, jamais en ligne
+.claude/
+.impeccable/
