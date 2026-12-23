@@ -5,16 +5,19 @@
 // Jour J a minuit, a l'heure locale du telephone de l'invite
 // (minuit en France pour un invite en France, minuit au Portugal pour un invite au Portugal...)
 var wedding = new Date(2027, 6, 5, 0, 0, 0);   // les mois commencent a 0 : 6 = juillet
+var aubeLever = document.getElementById('aubeLever');
 function updateCountdown() {
-  var diff = wedding - new Date();
-  if (diff <= 0) {
-    ['days','hours','minutes','seconds'].forEach(function(id){ document.getElementById(id).textContent = '0'; });
-    return;
-  }
-  document.getElementById('days').textContent = Math.floor(diff / 86400000);
-  document.getElementById('hours').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2,'0');
-  document.getElementById('minutes').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2,'0');
-  document.getElementById('seconds').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2,'0');
+  var diff = Math.max(0, wedding - new Date());
+  var jours = Math.floor(diff / 86400000);
+  function deux(n) { return String(n).padStart(2, '0'); }
+  function ecrire(id, v) { var el = document.getElementById(id); if (el.textContent !== v) el.textContent = v; }
+  ecrire('days', String(jours));
+  ecrire('daysLabel', jours > 1 ? 'jours' : 'jour');
+  ecrire('hours', deux(Math.floor((diff % 86400000) / 3600000)));
+  ecrire('minutes', deux(Math.floor((diff % 3600000) / 60000)));
+  ecrire('seconds', deux(Math.floor((diff % 60000) / 1000)));
+  // Le soleil gagne en hauteur a mesure que le jour J approche (leve a 0 jour)
+  aubeLever.style.setProperty('--lever', Math.round(130 * Math.min(1, diff / 86400000 / 300)) + 'px');
 }
 updateCountdown();
 setInterval(updateCountdown, 1000);
@@ -609,8 +612,11 @@ envOverlay.addEventListener('click', openEnvelope);
     submit.textContent = 'Envoi en cours…';
     // Google ne permet pas de lire sa reponse depuis un autre site (mode
     // « no-cors ») : l'envoi est considere comme reussi s'il n'y a pas d'erreur reseau
-    fetch(form.action, { method: 'POST', mode: 'no-cors', body: data })
+    // Sur l'adresse de test, rien n'est envoye a Google (pas de fausses reponses)
+    var essai = /-git-/.test(location.hostname);
+    (essai ? Promise.resolve() : fetch(form.action, { method: 'POST', mode: 'no-cors', body: data }))
       .then(function() {
+        if (comes()) setTimeout(function() { lancerPetales(120); }, 350);
         var firstName = nameInput.value.trim().split(/\s+/)[0];
         document.getElementById('rsvpThanksText').textContent = comes()
           ? 'Votre réponse est bien enregistrée, ' + firstName + '. Nous avons hâte de célébrer ce jour avec vous à la Quinta dos Amores\u00a0!'
@@ -674,7 +680,7 @@ document.querySelectorAll('.contact-card[data-wa]').forEach(function(card) {
     }
   }, { passive: true });
 
-  var groups = document.querySelectorAll('#main-content > section:not(.hero), #main-content > footer');
+  var groups = document.querySelectorAll('.section:not(.gift-note), .gallery-section, .rsvp-section');
   groups.forEach(function(section) {
     Array.prototype.forEach.call(section.children, function(el, i) {
       // elements masques a cette taille d'ecran (ex. points des hotels sur PC) : pas d'effet
@@ -696,3 +702,135 @@ document.querySelectorAll('.contact-card[data-wa]').forEach(function(card) {
     });
   });
 })();
+
+// ===== DECOMPTE : lever du soleil a l'arrivee sur la section, halos en pause hors ecran =====
+(function() {
+  var section = document.getElementById('decompte');
+  if (!('IntersectionObserver' in window)) { section.classList.add('en-vue'); return; }
+  var calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!calme) aubeLever.classList.add('est-couche');
+  new IntersectionObserver(function(entries) {
+    var vu = entries[0].isIntersecting;
+    section.classList.toggle('en-vue', vu);
+    if (vu) aubeLever.classList.remove('est-couche');
+  }, { threshold: 0.35 }).observe(section);
+})();
+
+// ===== LIEU : les photos s'ouvrent comme un rideau =====
+(function() {
+  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // on observe le parent : une photo entierement masquee peut etre ignoree par l'observateur
+  var photos = [].slice.call(document.querySelectorAll('.lieu-photo'));
+  photos.forEach(function(p) { p.classList.add('rideau'); });
+  function voir() {
+    photos = photos.filter(function(p) {
+      var r = p.getBoundingClientRect();
+      if (r.top > window.innerHeight * 0.88) return true;
+      p.classList.add('est-ouvert');
+      return false;
+    });
+    if (!photos.length) window.removeEventListener('scroll', voir);
+  }
+  window.addEventListener('scroll', voir, { passive: true });
+})();
+
+// ===== PROGRAMME : le ciel prend la couleur de l'etape en cours de lecture =====
+(function() {
+  var section = document.getElementById('programme');
+  var etapes = [].slice.call(section.querySelectorAll('.etape'));
+  var prevu = false;
+  section.classList.add('js-ciel');
+  function maj() {
+    prevu = false;
+    var zone = section.getBoundingClientRect();
+    if (zone.bottom < 0 || zone.top > window.innerHeight) return;
+    var repere = window.innerHeight * 0.62, lue = etapes[0];
+    etapes.forEach(function(e) { if (e.getBoundingClientRect().top < repere) lue = e; });
+    if (section.getAttribute('data-ciel') !== lue.getAttribute('data-ciel')) section.setAttribute('data-ciel', lue.getAttribute('data-ciel'));
+    etapes.forEach(function(e) { e.classList.toggle('est-lue', e === lue); });
+  }
+  function demander() { if (!prevu) { prevu = true; requestAnimationFrame(maj); } }
+  window.addEventListener('scroll', demander, { passive: true });
+  window.addEventListener('resize', demander);
+  maj();
+})();
+
+// ===== TENUE : essayage des couleurs =====
+(function() {
+  var section = document.getElementById('tenue');
+  var portant = document.getElementById('portant');
+  var nom = document.getElementById('teinteNom');
+  var teintes = [].slice.call(section.querySelectorAll('.teinte'));
+  var defile = null, io = null;
+  function choisir(btn, balancer) {
+    teintes.forEach(function(t) { t.setAttribute('aria-pressed', String(t === btn)); });
+    section.style.setProperty('--teinte', btn.style.getPropertyValue('--c').trim());
+    nom.textContent = btn.getAttribute('data-nom');
+    if (!balancer) return;
+    portant.classList.remove('balance');
+    void portant.offsetWidth;
+    portant.classList.add('balance');
+  }
+  function arreter() { clearInterval(defile); defile = null; nom.setAttribute('aria-live', 'polite'); }
+  teintes.forEach(function(t) { t.addEventListener('click', function() { if (io) io.disconnect(); arreter(); choisir(t, true); }); });
+
+  // A l'arrivee, les couleurs defilent une seule fois pour montrer le principe
+  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  io = new IntersectionObserver(function(entries) {
+    if (!entries[0].isIntersecting) return;
+    io.disconnect();
+    nom.setAttribute('aria-live', 'off');
+    var i = 0;
+    defile = setInterval(function() {
+      choisir(teintes[i], i === 0);
+      if (++i === teintes.length) arreter();
+    }, 850);
+  }, { threshold: 0.6 });
+  io.observe(portant);
+})();
+
+// ===== PETALES aux couleurs du dress code (confirmation de presence) =====
+function lancerPetales(nombre) {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var toile = document.createElement('canvas'), ctx = toile.getContext('2d');
+  var couleurs = ['#ecca6e', '#e07a2f', '#c0392b', '#7e2d36', '#4a7fd4', '#ab80b6', '#f3cfae'];
+  var L = window.innerWidth, H = window.innerHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
+  toile.className = 'petales';
+  toile.width = L * dpr; toile.height = H * dpr;
+  ctx.scale(dpr, dpr);
+  document.body.appendChild(toile);
+  var petales = [];
+  for (var i = 0; i < nombre; i++) {
+    petales.push({
+      x: Math.random() * L, y: -20 - Math.random() * H * 0.9,
+      t: 8 + Math.random() * 9, v: 110 + Math.random() * 120,
+      onde: 18 + Math.random() * 30, phase: Math.random() * 6.3, tour: (Math.random() - 0.5) * 4,
+      c: couleurs[i % couleurs.length]
+    });
+  }
+  var debut = null, avant = 0;
+  function image(ms) {
+    if (debut === null) { debut = ms; avant = ms; }
+    var s = (ms - debut) / 1000, dt = Math.min(0.05, (ms - avant) / 1000), reste = false;
+    avant = ms;
+    ctx.clearRect(0, 0, L, H);
+    petales.forEach(function(p) {
+      p.y += p.v * dt;
+      if (p.y > H + 30) return;
+      reste = true;
+      ctx.save();
+      ctx.translate(p.x + Math.sin(s * 1.6 + p.phase) * p.onde, p.y);
+      ctx.rotate(p.phase + s * p.tour);
+      ctx.scale(1, 0.35 + 0.65 * Math.abs(Math.cos(s * 2 + p.phase)));   // le petale se retourne
+      ctx.fillStyle = p.c;
+      ctx.beginPath();
+      ctx.moveTo(0, -p.t);
+      ctx.bezierCurveTo(p.t * 0.9, -p.t * 0.6, p.t * 0.7, p.t * 0.7, 0, p.t);
+      ctx.bezierCurveTo(-p.t * 0.7, p.t * 0.7, -p.t * 0.9, -p.t * 0.6, 0, -p.t);
+      ctx.fill();
+      ctx.restore();
+    });
+    if (reste && s < 12) requestAnimationFrame(image); else toile.remove();
+  }
+  requestAnimationFrame(image);
+}
