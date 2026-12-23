@@ -716,24 +716,6 @@ document.querySelectorAll('.contact-card[data-wa]').forEach(function(card) {
   }, { threshold: 0.35 }).observe(section);
 })();
 
-// ===== LIEU : les photos s'ouvrent comme un rideau =====
-(function() {
-  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  // on observe le parent : une photo entierement masquee peut etre ignoree par l'observateur
-  var photos = [].slice.call(document.querySelectorAll('.lieu-photo'));
-  photos.forEach(function(p) { p.classList.add('rideau'); });
-  function voir() {
-    photos = photos.filter(function(p) {
-      var r = p.getBoundingClientRect();
-      if (r.top > window.innerHeight * 0.88) return true;
-      p.classList.add('est-ouvert');
-      return false;
-    });
-    if (!photos.length) window.removeEventListener('scroll', voir);
-  }
-  window.addEventListener('scroll', voir, { passive: true });
-})();
-
 // ===== PROGRAMME : le ciel prend la couleur de l'etape en cours de lecture =====
 (function() {
   var section = document.getElementById('programme');

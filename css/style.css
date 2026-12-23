@@ -390,28 +390,28 @@ body {
 .agenda-btn:hover { background: #fff; color: #5a3527; }
 .agenda-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
-/* LIEU : grande photo d'ouverture, puis textes et photos en composition decalee */
+/* LIEU : une seule photo, puis les deux textes. Le ciel se fond dans le creme */
 .lieu { background: var(--cream); }
-.lieu-ouverture { position: relative; height: min(86vh, 660px); overflow: hidden; background: #3a2e24; }
+.lieu-ouverture { position: relative; height: min(86vh, 660px); overflow: hidden; background: var(--cream); }
 .lieu-ouverture img {
   position: absolute;
-  inset: 0;
-  width: 100%; height: 100%;
+  left: 0; top: 17%;
+  width: 100%; height: 83%;
   object-fit: cover;
-  object-position: 50% 50%;
+  object-position: 100% 50%;   /* cadre sur les arches et le jardin */
+  transform-origin: 50% 100%;
 }
 .lieu-ouverture::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(40,28,20,0.72) 0%, rgba(40,28,20,0.42) 34%, rgba(40,28,20,0) 56%);
+  background: linear-gradient(180deg, var(--cream) 18%, rgba(245,240,232,0.8) 27%, rgba(245,240,232,0) 45%);
 }
 .lieu-ouverture .section-title {
   position: absolute;
   z-index: 1;
-  left: 0; right: 0; top: 6.4rem;
+  left: 0; right: 0; top: 5.8rem;
   padding: 0 1.2rem;
-  color: #fff;
 }
 /* la photo recule doucement pendant le defilement (navigateurs recents) */
 @supports (animation-timeline: view()) {
@@ -420,15 +420,7 @@ body {
     @keyframes recul { from { transform: scale(1.22); } to { transform: scale(1); } }
   }
 }
-.lieu-corps {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 10px;
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 3rem 1.2rem 4.5rem;
-}
-.lieu-texte { grid-column: 1 / -1; padding-bottom: 1.6rem; }
+.lieu-corps { display: grid; gap: 2.6rem; max-width: 1040px; margin: 0 auto; padding: 3rem 1.2rem 4.5rem; }
 .lieu-texte h3 {
   font-family: 'Cormorant Garamond', serif;
   font-size: 2rem;
@@ -438,32 +430,14 @@ body {
   margin-bottom: 0.7rem;
 }
 .lieu-texte p { font-size: 1rem; line-height: 1.7; color: var(--muted); max-width: 46ch; }
-.lieu-texte-brunch { padding: 1.8rem 0 0; }
-.lieu-photo { display: block; width: 100%; object-fit: cover; border-radius: 6px; }
-.lieu-photo-a { grid-column: 1 / -1; aspect-ratio: 4/3; height: auto; }
-.lieu-photo-b { grid-column: 1 / 4; aspect-ratio: 3/4; height: 100%; object-position: 46% 50%; }
-.lieu-photo-c { grid-column: 4 / -1; aspect-ratio: 3/4; height: 100%; object-position: 46% 50%; }
-.lieu-photo-d { grid-column: 1 / -1; aspect-ratio: 3/2; height: auto; }
-/* les photos s'ouvrent comme un rideau en arrivant a l'ecran */
-.rideau { clip-path: inset(0 0 100% 0 round 6px); }
-.rideau.est-ouvert { clip-path: inset(0 0 0 0 round 6px); transition: clip-path 1.2s cubic-bezier(0.16, 1, 0.3, 1); }
 @media (min-width: 768px) {
-  .lieu-ouverture { height: min(92vh, 860px); }
-  .lieu-ouverture img { object-position: 50% 58%; }
-  .lieu-ouverture .section-title { top: 7.4rem; }
-  .lieu-corps { grid-template-columns: repeat(12, 1fr); gap: 18px; padding: 5.5rem 2rem 6.5rem; align-items: start; }
-  .lieu-texte { grid-column: 1 / 6; align-self: center; padding: 0 1.5rem 0 0; }
-  .lieu-texte h3 { font-size: 2.6rem; }
+  .lieu-ouverture { height: min(88vh, 820px); }
+  .lieu-ouverture img { top: 0; height: 100%; object-position: 50% 70%; }
+  .lieu-ouverture::after { background: linear-gradient(180deg, var(--cream) 0%, rgba(245,240,232,0.88) 22%, rgba(245,240,232,0) 46%); }
+  .lieu-ouverture .section-title { top: 6.6rem; }
+  .lieu-corps { grid-template-columns: 1fr 1fr; gap: 5rem; padding: 4.5rem 2rem 6rem; }
+  .lieu-texte h3 { font-size: 2.4rem; }
   .lieu-texte p { font-size: 1.08rem; }
-  .lieu-photo-a { grid-column: 6 / -1; aspect-ratio: 3/2; }
-  .lieu-photo-b { grid-column: 1 / 5; aspect-ratio: 4/5; height: auto; }
-  .lieu-photo-c { grid-column: 5 / 8; aspect-ratio: 3/4; height: auto; }
-  .lieu-photo-d { grid-column: 8 / -1; aspect-ratio: 4/3.2; height: auto; }
-  .lieu-texte-brunch { grid-column: 8 / -1; align-self: start; padding: 0.6rem 0 0; }
-  .lieu-texte-brunch h3 { font-size: 2rem; }
-  .lieu-photo-b, .lieu-photo-c { grid-row: 2 / span 2; }
-  .lieu-photo-d { grid-row: 2; }
-  .lieu-texte-brunch { grid-row: 3; }
 }
 
 .venue-link {
@@ -1673,6 +1647,6 @@ a.hotel-photo { display: block; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .aube-halo, .etoiles-b, .portant.balance .cintre, .scroll-hint::after { animation: none !important; }
-  .aube-lever, .etape-heure, .rideau.est-ouvert { transition: none; }
+  .aube-lever, .etape-heure { transition: none; }
   .js-ciel .etape:not(.est-lue) .etape-heure { transform: none; }
 }
