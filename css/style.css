@@ -716,15 +716,7 @@ a.hotel-photo { display: block; cursor: pointer; }
 
 .dress-info { font-size: 0.88rem; color: var(--muted); line-height: 1.75; max-width: 34ch; }
 
-/* Petit titre des blocs (palette) */
 .dress-block { width: 100%; }
-.dress-label {
-  font-size: 0.7rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--sage-text);
-  margin-bottom: 0.8rem;
-}
 
 .dress-colors {
   display: flex;
@@ -830,7 +822,6 @@ a.hotel-photo { display: block; cursor: pointer; }
 .dress-fold-title { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; line-height: 1.2; color: var(--brown); }
 .dress-fold-sub { font-size: 0.84rem; line-height: 1.4; color: var(--muted); }
 .dress-fold-body { padding: 0.5rem 0 1.4rem; }
-.dress-fold-body .dress-block { margin-bottom: 1.4rem; }
 
 /* Tenues depareillees : exemples avec pastilles doubles */
 .dress-mix-text {
