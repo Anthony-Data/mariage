@@ -526,7 +526,7 @@ envOverlay.addEventListener('click', openEnvelope);
     entries.forEach(function(entry) {
       if (entry.isIntersecting) setCurrent(byId[entry.target.id] || null);
     });
-  }, { rootMargin: '-45% 0px -54% 0px' });
+  }, { rootMargin: '-25% 0px -74% 0px' });
   // l'accueil et la galerie n'ont pas de lien : rien de souligne
   ['accueil', 'galerie'].concat(Object.keys(byId)).forEach(function(id) {
     var el = document.getElementById(id);
@@ -553,6 +553,18 @@ envOverlay.addEventListener('click', openEnvelope);
   var errorBox = document.getElementById('rsvpError');
   var submit = document.getElementById('rsvpSubmit');
   var nameInput = document.getElementById('rsvpName');
+
+  // Le formulaire reste replie jusqu'au clic sur le bouton
+  var opener = document.getElementById('rsvpOpen');
+  opener.addEventListener('click', function() {
+    opener.setAttribute('aria-expanded', 'true');
+    opener.hidden = true;
+    form.hidden = false;
+    form.classList.add('est-ouvert');
+    document.getElementById('rsvpAlt').hidden = false;
+    // focus sur le bloc et non sur le champ : pas de clavier qui surgit sur telephone
+    form.focus({ preventScroll: true });
+  });
 
   function checked(name) {
     var el = form.querySelector('input[name="' + name + '"]:checked');

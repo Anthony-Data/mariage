@@ -1254,7 +1254,7 @@ a.hotel-photo { display: block; cursor: pointer; }
 
 .rsvp-error { min-height: 1.2em; margin: -0.6rem 0 0.8rem; font-size: 0.85rem; color: var(--terracotta-text); }
 .rsvp-error:empty { margin: 0; min-height: 0; }
-.rsvp-submit, .rsvp-again {
+.rsvp-submit, .rsvp-again, .rsvp-open {
   display: block;
   width: 100%;
   padding: 1rem 1.5rem;
@@ -1268,13 +1268,18 @@ a.hotel-photo { display: block; cursor: pointer; }
   cursor: pointer;
   transition: background 0.25s, opacity 0.25s;
 }
-.rsvp-submit:hover, .rsvp-again:hover { background: var(--terracotta-text); }
+.rsvp-submit:hover, .rsvp-again:hover, .rsvp-open:hover { background: var(--terracotta-text); }
 .rsvp-submit:disabled { opacity: 0.6; cursor: wait; }
-.rsvp-submit:focus-visible, .rsvp-again:focus-visible { outline: 2px solid var(--terracotta); outline-offset: 3px; }
+.rsvp-submit:focus-visible, .rsvp-again:focus-visible, .rsvp-open:focus-visible { outline: 2px solid var(--terracotta); outline-offset: 3px; }
 
 /* Message de remerciement */
 .rsvp-thanks { text-align: center; padding: 2.6rem 1.6rem; outline: none; }
-.rsvp-thanks[hidden], .rsvp-form[hidden], .rsvp-more[hidden] { display: none; }
+.rsvp-thanks[hidden], .rsvp-form[hidden], .rsvp-more[hidden], .rsvp-open[hidden], .rsvp-alt[hidden] { display: none; }
+/* Bouton qui deplie le formulaire */
+.rsvp-open { width: auto; padding: 1rem 2.2rem; }
+.rsvp-form { outline: none; }
+.rsvp-form.est-ouvert { animation: fadeUp 0.5s ease; }
+@media (prefers-reduced-motion: reduce) { .rsvp-form.est-ouvert { animation: none; } }
 .rsvp-thanks-title {
   font-family: 'Cormorant Garamond', serif;
   font-style: italic;

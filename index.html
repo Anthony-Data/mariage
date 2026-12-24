@@ -307,11 +307,13 @@
   <div class="rsvp-inner">
     <p class="rsvp-eyebrow">Répondez à notre invitation</p>
     <h2 class="rsvp-title">Serez-vous des nôtres ?</h2>
-    <p class="rsvp-sub">Merci de confirmer votre présence avant le <strong>1er mai 2027</strong> en remplissant le formulaire ci-dessous.</p>
+    <p class="rsvp-sub">Merci de confirmer votre présence avant le <strong>1er&nbsp;mai&nbsp;2027</strong>.</p>
   </div>
+  <!-- Le formulaire est replie : ce bouton l'affiche (voir js/app.js) -->
+  <button type="button" class="rsvp-open" id="rsvpOpen" aria-expanded="false" aria-controls="rsvpForm">Ouvrir le formulaire</button>
   <!-- Formulaire aux couleurs du site : les reponses sont envoyees au
        formulaire Google, donc arrivent dans la feuille Google des reponses -->
-  <form class="rsvp-form" id="rsvpForm" action="https://docs.google.com/forms/d/e/1FAIpQLScy4kZiEVwSzxWcwiVhOwIv8KgcDMKoxDZKW4Gft0O1YKWInw/formResponse" method="post" novalidate>
+  <form class="rsvp-form" id="rsvpForm" action="https://docs.google.com/forms/d/e/1FAIpQLScy4kZiEVwSzxWcwiVhOwIv8KgcDMKoxDZKW4Gft0O1YKWInw/formResponse" method="post" novalidate hidden tabindex="-1">
     <div class="rsvp-field">
       <label class="rsvp-label" for="rsvpName">Votre nom et prénom</label>
       <input class="rsvp-input" id="rsvpName" type="text" autocomplete="name" placeholder="ex. Marie et Paul Dupont" aria-describedby="rsvpNameHint">
@@ -372,7 +374,7 @@
     <button type="button" class="rsvp-again" id="rsvpAgain">Envoyer une autre réponse</button>
   </div>
 
-  <a href="https://docs.google.com/forms/d/e/1FAIpQLScy4kZiEVwSzxWcwiVhOwIv8KgcDMKoxDZKW4Gft0O1YKWInw/viewform" target="_blank" rel="noopener" class="rsvp-alt">Un souci avec le formulaire&nbsp;? Répondez ici ↗</a>
+  <a href="https://docs.google.com/forms/d/e/1FAIpQLScy4kZiEVwSzxWcwiVhOwIv8KgcDMKoxDZKW4Gft0O1YKWInw/viewform" target="_blank" rel="noopener" class="rsvp-alt" id="rsvpAlt" hidden>Un souci avec le formulaire&nbsp;? Répondez ici ↗</a>
 </section>
 
 <!-- PARTICIPATION AU VOYAGE DE NOCES (mention discrete, a titre informatif) -->
