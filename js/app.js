@@ -544,7 +544,7 @@ envOverlay.addEventListener('click', openEnvelope);
   var ENTRIES = {
     nom: 'entry.975958334',       // Votre nom et prénom
     presence: 'entry.852751028',  // Serez-vous présent(e) à notre mariage ?
-    brunch: 'entry.1909858477',   // Serez-vous présent(e) au brunch le 6 juillet ?
+    brunch: 'entry.1909858477',   // Serez-vous présent(e) le lendemain (food truck, ex-brunch) ?
     regime: 'entry.1547509801'    // Régime alimentaire / allergies
   };
   var form = document.getElementById('rsvpForm');
@@ -583,7 +583,7 @@ envOverlay.addEventListener('click', openEnvelope);
     form.querySelectorAll('.is-invalid').forEach(function(f) { f.classList.remove('is-invalid'); });
     if (!nameInput.value.trim()) return fail(nameInput.closest('.rsvp-field'), 'Merci d’indiquer votre nom et prénom.', nameInput);
     if (!checked('presence')) return fail(document.getElementById('rsvpPresence'), 'Merci d’indiquer si vous serez présent(e) au mariage.', form.querySelector('input[name="presence"]'));
-    if (comes() && !checked('brunch')) return fail(document.getElementById('rsvpBrunch'), 'Merci d’indiquer si vous serez présent(e) au brunch.', form.querySelector('input[name="brunch"]'));
+    if (comes() && !checked('brunch')) return fail(document.getElementById('rsvpBrunch'), 'Merci d’indiquer si vous serez présent(e) au food truck.', form.querySelector('input[name="brunch"]'));
     errorBox.textContent = '';
     return true;
   }

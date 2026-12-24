@@ -800,23 +800,41 @@ a.hotel-photo { display: block; cursor: pointer; }
   transform: rotate(45deg);
 }
 
-/* Tenues depareillees : encadre vert sauge, exemples avec pastilles doubles */
-.dress-mix {
-  width: 100%;
-  background: rgba(122,140,110,0.1);
-  border: 1px solid rgba(122,140,110,0.4);
-  border-radius: 16px;
-  padding: 1.15rem 0.9rem 1rem;
+/* Volets depliables : la carte reste courte, le detail s'ouvre au clic */
+.dress-folds { width: 100%; margin-top: 0.2rem; border-bottom: 1px solid rgba(90,69,52,0.18); }
+.dress-fold { border-top: 1px solid rgba(90,69,52,0.18); }
+.dress-fold summary {
+  list-style: none;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.95rem 2.2rem 0.95rem 0.2rem;
+  text-align: left;
+  cursor: pointer;
 }
-.dress-mix-title {
-  font-size: 0.72rem;
-  font-weight: 400;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--sage-text);
+.dress-fold summary::-webkit-details-marker { display: none; }
+.dress-fold summary::after {
+  content: '+';
+  position: absolute;
+  right: 0.3rem; top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.4rem;
+  font-weight: 300;
+  line-height: 1;
+  color: var(--terracotta-text);
+  transition: transform 0.3s ease;
 }
+.dress-fold[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+.dress-fold summary:focus-visible { outline: 2px solid var(--sage); outline-offset: 2px; border-radius: 6px; }
+.dress-fold-title { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; line-height: 1.2; color: var(--brown); }
+.dress-fold-sub { font-size: 0.84rem; line-height: 1.4; color: var(--muted); }
+.dress-fold-body { padding: 0.5rem 0 1.4rem; }
+.dress-fold-body .dress-block { margin-bottom: 1.4rem; }
+
+/* Tenues depareillees : exemples avec pastilles doubles */
 .dress-mix-text {
-  margin: 0.55rem auto 1rem;
+  margin: 0 auto 1rem;
   max-width: 36ch;
   font-size: 0.85rem;
   line-height: 1.65;
@@ -867,8 +885,6 @@ a.hotel-photo { display: block; cursor: pointer; }
   .dress-code-card { padding: 2rem 0.9rem 1.3rem; }
   .dress-colors { gap: 5px; }
   .dress-swatch { width: 26px; height: 26px; }
-  .dress-mix { padding: 1rem 0.65rem 0.8rem; }
-  .dress-mix-title { letter-spacing: 0.14em; }
   .dress-ex { gap: 0.65rem; padding: 0.55rem 0.65rem 0.55rem 0.55rem; }
 }
 
@@ -876,7 +892,6 @@ a.hotel-photo { display: block; cursor: pointer; }
   .dress-code-card { max-width: 620px; padding: 2.6rem 2.4rem 2.2rem; }
   .dress-mix-text { max-width: 48ch; }
   .dress-examples { grid-template-columns: 1fr 1fr; }
-  .dress-mix { padding: 1.3rem 1.2rem 1.2rem; }
 }
 
 /* Participation au voyage de noces (mention discrete) */
