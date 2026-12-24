@@ -380,6 +380,30 @@ body {
 .agenda-btn-android:hover { background: var(--terracotta); color: white; }
 
 /* LIEU */
+/* Photo de fond, fondue dans le blanc en haut pour garder le titre lisible.
+   Telephone : elle occupe le haut de la section, les arches restent visibles
+   entre le titre et les cartes. PC : elle couvre toute la section */
+#lieu { position: relative; overflow: hidden; }
+#lieu > :not(.lieu-fond) { position: relative; z-index: 1; }
+.lieu-fond { position: absolute; left: 0; right: 0; top: 0; height: 600px; }
+.lieu-fond img { width: 100%; height: 100%; object-fit: cover; object-position: 92% 50%; display: block; }
+.lieu-fond::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #fff 60px, rgba(255,255,255,0.85) 165px, rgba(255,255,255,0) 270px, rgba(255,255,255,0) 430px, #fff 100%);
+}
+#lieu .section-tag { font-weight: 400; color: #4b5942; }
+#lieu .lieu-grid { margin-top: 13.5rem; }
+#lieu .lieu-card { box-shadow: 0 10px 30px rgba(58,46,36,0.1); }
+@media (min-width: 768px) {
+  #lieu { padding-bottom: 3.5rem; }
+  .lieu-fond { height: 100%; }
+  .lieu-fond img { object-position: 50% 60%; }
+  .lieu-fond::after { background: linear-gradient(180deg, #fff 0, rgba(255,255,255,0.86) 190px, rgba(255,255,255,0) 340px); }
+  #lieu .lieu-grid { margin-top: 15rem; }
+}
+
 .lieu-grid {
   display: flex;
   flex-direction: column;
@@ -714,7 +738,6 @@ a.hotel-photo { display: block; cursor: pointer; }
   margin-top: -0.3rem;
 }
 
-.dress-info { font-size: 0.88rem; color: var(--muted); line-height: 1.75; max-width: 34ch; }
 
 .dress-block { width: 100%; }
 .dress-label {
