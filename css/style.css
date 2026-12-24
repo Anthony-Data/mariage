@@ -717,6 +717,13 @@ a.hotel-photo { display: block; cursor: pointer; }
 .dress-info { font-size: 0.88rem; color: var(--muted); line-height: 1.75; max-width: 34ch; }
 
 .dress-block { width: 100%; }
+.dress-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--sage-text);
+  margin-bottom: 0.8rem;
+}
 
 .dress-colors {
   display: flex;
@@ -792,7 +799,7 @@ a.hotel-photo { display: block; cursor: pointer; }
   transform: rotate(45deg);
 }
 
-/* Volets depliables : la carte reste courte, le detail s'ouvre au clic */
+/* Volet depliable « Voir des exemples » */
 .dress-folds { width: 100%; margin-top: 0.2rem; border-bottom: 1px solid rgba(90,69,52,0.18); }
 .dress-fold { border-top: 1px solid rgba(90,69,52,0.18); }
 .dress-fold summary {
